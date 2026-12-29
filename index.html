@@ -74,6 +74,7 @@ details ul{margin:4px 0 0;padding-left:18px}details li{margin-bottom:4px}
 .up .c b{display:none}.up li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}.up ol{margin:0;padding:0;list-style:none}.up h3{font-size:19px}
 .up .pct{height:8px;border-radius:4px;background:var(--soft);margin-top:6px;overflow:hidden}.up .pct i{display:block;height:100%;background:var(--elixir)}
 footer{background:var(--top);color:#d3e0ff;padding-block:28px;font-size:15px}footer h2{color:#fff;font-size:21px;margin-bottom:8px}footer .two{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}footer p+p{margin-top:8px}
+#src ul{margin:4px 0 8px;padding-left:18px}
 .tag{margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid #ffffff38}.tag form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-block:12px 10px}.tag label{display:grid;gap:3px;font-size:14px;font-weight:600;flex:0 1 240px}.tag input{text-transform:uppercase}.tag :disabled{opacity:.6;cursor:default}
 .tag .b.main{background:#fff;border-color:#fff;color:#10204a}
 .tag .bad{color:#ffc9a8;font-weight:600}
@@ -102,7 +103,7 @@ footer{background:var(--top);color:#d3e0ff;padding-block:28px;font-size:15px}foo
     <p>A base é a taxa de vitória real do deck no modo, puxada para a média quando ele tem poucas partidas. Depois desconto o que falta na sua conta: 1 ponto percentual por nível abaixo do limite em cada carta e 2 por evolução ou herói não desbloqueado.</p>
     <p>Esses descontos são uma estimativa minha, não um dado do jogo. A nota serve para comparar decks entre si, não para prever sua taxa de vitória.</p></div>
   <div><h2>De onde vêm os dados</h2>
-    <p id="src"></p>
+    <div id="src"></div><p id="srcn"></p>
     <p>No duelo, junto decks da Crown Series, de Ranked e da guerra de clãs, que também exige 4 decks sem repetir carta. Cada deck é comparado com a média do modo de onde veio, porque as taxas da guerra são mais altas.</p>
     <p>O link do jogo leva as cartas, mas não garante a evolução ou o herói: confira as formas antes de salvar.</p><p>Limites de nível por liga: <a href="https://supercell.com/en/games/clashroyale/blog/news/crown-series/">Supercell</a>. Artes das cartas: Supercell, obtidas no <a href="https://github.com/RoyaleAPI/cr-api-assets">RoyaleAPI</a> e no DeckRoyale. Página de fã, não oficial e sem vínculo com a Supercell.</p></div>
 </div></footer>
@@ -129,8 +130,8 @@ const LC='cr-decks-conta',SERV=typeof SERVIDOR==='string'?SERVIDOR.trim().replac
 const vale=c=>!!c&&typeof c.tag==='string'&&typeof c.nome==='string'&&typeof c.cartas==='string'&&c.cartas.split(' ').every(x=>/^[a-z0-9_-]+,\d+,[crelk],\d+,\d+,\d+,\d+,\d+$/.test(x));
 let conta=null;if(SERV)try{const c=JSON.parse(localStorage.getItem(LC));if(vale(c))conta=c}catch{}
 if(conta)poe(conta.cartas);
-const quem=()=>conta?conta.nome||'#'+conta.tag:JOGADOR,lido=()=>conta?new Date(conta.em).toLocaleDateString('pt-BR'):ATUALIZADO;
-const versao=()=>{const v=conta?conta.tag+[...conta.cartas].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,0):ATUALIZADO;if(S.ver!==v){S.edits={};S.ver=v}};versao();
+const quem=()=>conta?conta.nome||'#'+conta.tag:JOGADOR,lido=()=>conta?new Date(conta.em).toLocaleDateString('pt-BR'):typeof NIVEIS==='string'?NIVEIS:ATUALIZADO;
+const versao=()=>{const v=(conta?conta.tag:'')+[...(conta?conta.cartas:CARTAS)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,0);if(S.ver!==v){S.edits={};S.ver=v}};versao();
 const loadCards=()=>{for(const k in BASE)C[k]={...BASE[k],...(S.edits[k]||{})}};loadCards();
 const en=k=>k.split('_').map(w=>w==='pekka'?'P.E.K.K.A':w==='the'?'The':w[0].toUpperCase()+w.slice(1)).join(' ').replace('X-bow','X-Bow');
 const nm=k=>S.lang==='pt'?PT[k]||en(k):en(k),plain=k=>nm(k).replace(/\u00ad/g,'');
@@ -148,7 +149,8 @@ const PLANO={
 const parse=(t,src)=>t.split('\n').map(l=>{const[ids,name,wr,g]=l.split('|');const cards=ids.split(',').map(x=>{const m=x.match(/^(.*?)(_ev|_hero)?$/);return{k:m[1],f:m[2]==='_ev'?1:m[2]?2:0}});
   return{id:ids,name,wr:+wr,g,n:num(g),src,cards,keys:new Set(cards.map(c=>c.k)),arch:ARCH.find(a=>a[1].test(name))[0],ex:cards.reduce((s,c)=>s+BASE[c.k].ex,0)/8,cyc:cards.map(c=>BASE[c.k].ex).sort((a,b)=>a-b).slice(0,4).reduce((a,b)=>a+b)}});
 const pool=(ds,k)=>{const N=ds.reduce((s,d)=>s+d.n,0),m=ds.reduce((s,d)=>s+d.wr*d.n,0)/N;for(const d of ds)d.adv=(d.wr*d.n+m*k)/(d.n+k)-m;return ds};
-const R=pool(parse(RANKED,'Ranked'),8000),crown=pool(parse(CROWN,'Crown Series'),4000),D=[...crown];for(const d of[...R,...pool(parse(GUERRA,'Guerra de clãs'),1500)])if(!D.some(x=>x.id===d.id))D.push(d);
+const FT=typeof FONTES==='object'?FONTES:{ranked:{de:'DeckRoyale',ate:ATUALIZADO,partidas:BATALHAS.ranked,peso:8000},crown:{de:'DeckRoyale',ate:ATUALIZADO,partidas:BATALHAS.crown,peso:4000},guerra:{de:'DeckRoyale',ate:ATUALIZADO,partidas:'',peso:1500}};
+const R=pool(parse(RANKED,'Ranked'),FT.ranked.peso),crown=pool(parse(CROWN,'Crown Series'),FT.crown.peso),D=[...crown];for(const d of[...R,...pool(parse(GUERRA,'Guerra de clãs'),FT.guerra.peso)])if(!D.some(x=>x.id===d.id))D.push(d);
 const lacks=(d,cap)=>{const o=[];for(const c of d.cards){const m=C[c.k];if(!m.lv){o.push({k:c.k,t:'card',p:20});continue}if(m.lv<cap)o.push({k:c.k,t:'lv',p:cap-m.lv});if(c.f&&!(m.has&c.f))o.push({k:c.k,t:c.f,p:2})}return o};
 const nota=(d,cap,l=lacks(d,cap))=>Math.max(1,Math.min(99,Math.round(50+(d.adv-l.reduce((s,x)=>s+x.p,0))*10)));
 const raw=(d,cap)=>d.adv-lacks(d,cap).reduce((s,x)=>s+x.p,0);
@@ -231,7 +233,8 @@ app.addEventListener('change',e=>{const t=e.target;if(t.id==='arch'||t.id==='sor
 const go=t=>{if(V[t]&&t!=='list'&&t!=='set'){S.tab=t;draw()}};
 document.querySelector('nav').addEventListener('click',e=>{const t=e.target.dataset.t;if(t){history.replaceState(null,'','#'+t);go(t)}});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
-const fonte=()=>document.getElementById('src').innerHTML=`Retrato de ${ATUALIZADO}, últimos 7 dias, do <a href="https://deckroyale.gg/best-decks?mode=Ranked">DeckRoyale</a>: ${BATALHAS.ranked} de batalhas de Ranked e ${BATALHAS.crown} de Crown Series. ${conta?`Os níveis das cartas vêm da API oficial do jogo, lidos em ${lido()}.`:'Os níveis das cartas vêm do mesmo site.'}`;fonte();
+const fonte=()=>{const p=[['ranked','Ranked'],['crown','Crown Series'],['guerra','Guerra de clãs']].map(([k,n])=>{const f=FT[k];return`<li>${n}: ${f.de==='API'?'API oficial do jogo, partidas entre os melhores jogadores':'<a href="https://deckroyale.gg/best-decks">DeckRoyale</a>'}, 7 dias até ${f.ate}${f.partidas?` (${f.partidas} de partidas)`.replace(/(\d|mil) de partidas/,'$1 partidas'):''}.</li>`}).join('');
+  document.getElementById('src').innerHTML=`<p>Decks:</p><ul>${p}</ul>`;document.getElementById('srcn').textContent=conta?`Níveis das cartas: API oficial do jogo, lidos em ${lido()}.`:`Níveis das cartas: retrato de ${lido()}.`};fonte();
 const h=location.hash.slice(1);if(['ranked','duelo','upgrades','cartas'].includes(h))S.tab=h;draw();
 /* ---------- níveis pela tag ---------- */
 const $=i=>document.getElementById(i),ERRO={tag:'Essa tag não parece válida. Ela fica no seu perfil do jogo, embaixo do nome, e só usa os caracteres 0289PYLQGRJCUV.','nao-achei':'Não encontrei nenhum jogador com essa tag. Confira se digitou certo.',limite:'Muitas consultas seguidas. Espere um minuto e tente de novo.',manutencao:'O jogo está em manutenção. Tente mais tarde.',chave:'A Supercell recusou a chave. Confira se ela ainda existe e se foi colada inteira na Cloudflare.','sem-chave':'O servidor está sem a chave. Crie o secret CHAVE_CLASH na Cloudflare.','chave-incompleta':'A chave guardada na Cloudflare está incompleta. Cole o token inteiro de novo.',site:'O servidor não aceita pedidos deste endereço.',jogo:'O jogo não respondeu agora. Tente de novo daqui a pouco.',rede:'Não consegui falar com o servidor. Confira a internet e tente de novo.'};
@@ -245,10 +248,10 @@ async function puxar(txt,auto){const tag=limpa(txt);if(!/^[0289PYLQGRJCUV]{3,14}
     if(r.ok&&vale(c)){const mudou=conta?.tag!==tag||conta.cartas!==c.cartas||conta.nome!==c.nome;conta=c;try{localStorage.setItem(LC,JSON.stringify(c))}catch{}
       if(mudou){poe(c.cartas);redesenha()}else{cabec();fonte()}if(!auto)$('tag').value='#'+tag;aviso(`Níveis de ${quem()} atualizados em ${hora()}.`);if(!auto)say('Níveis atualizados');$('btag').disabled=false;return}
     erro=ERRO[j.erro]?j.erro:'jogo';ip=/^[\d.]+$/.test(j.ip||'')?j.ip:''}catch{if(eu!==vez)return}
-  $('btag').disabled=false;aviso(ERRO[erro]+(ip?` Ela precisa liberar o IP ${ip}.`:'')+` Continuo mostrando os níveis de ${quem()}, de ${conta?hora():ATUALIZADO}.`,1)}
+  $('btag').disabled=false;aviso(ERRO[erro]+(ip?` Ela precisa liberar o IP ${ip}.`:'')+` Continuo mostrando os níveis de ${quem()}, de ${conta?hora():lido()}.`,1)}
 $('tag').value=conta?'#'+conta.tag:TAG0&&'#'+limpa(TAG0);
 $('ftag').addEventListener('submit',e=>{e.preventDefault();puxar($('tag').value)});
-if(!SERV){$('tag').disabled=$('btag').disabled=true;aviso(`A busca pela tag ainda não foi ligada neste site. Por enquanto, valem os níveis de ${ATUALIZADO}.`)}else if(conta||TAG0)puxar(conta?.tag||TAG0,true);
+if(!SERV){$('tag').disabled=$('btag').disabled=true;aviso(`A busca pela tag ainda não foi ligada neste site. Por enquanto, valem os níveis de ${lido()}.`)}else if(conta||TAG0)puxar(conta?.tag||TAG0,true);
 addEventListener('claude:export',e=>{if(S.tab==='ranked')e.detail.setRows('#list',R.map(d=>({Deck:d.name,Nota:nota(d,16),'Vitória %':d.wr,Partidas:d.g,Cartas:d.cards.map(c=>plain(c.k)).join(', ')})))});
 window.__t={R,D,build,nota,lacks,raw,C};
 }
