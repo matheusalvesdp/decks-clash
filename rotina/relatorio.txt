@@ -1,0 +1,108 @@
+Relatório da rotina de decks, 29/12/2026, 20:51:02
+Modo: teste (não altera o site)
+
+Ranking /locations/global/pathoflegend/players: 1000 jogadores
+Jogadores lidos: 1000 (1000 do ranking, 0 sem partidas visíveis)
+Partidas: 20423 lidas hoje, 20090 nos últimos 7 dias
+Pedidos à API: 1001, avisos de limite: 0, falhas: 0
+Cartas: 124, níveis lidos do jogo
+
+== ranked: 19927 jogos, 2417 decks diferentes, 79 com amostra mínima (80 partidas e 5 jogadores). Lista nova pronta
+ 1. X-Bow Siege com Archer Queen | 55.2% | 710 partidas | 82 jogadores | knight,tesla_ev,archer_queen_ev,x-bow,skeletons,electro_spirit,fireball,the_log
+ 2. Minion Giant Cycle com Tesla | 68.0% | 103 partidas | 12 jogadores | tesla_ev,ice_wizard_hero,skeletons_ev,minion_giant,knight,fire_spirit,lightning,barbarian_barrel
+ 3. Minion Giant Cycle com The Log | 58.3% | 252 partidas | 29 jogadores | cannon_ev,ice_wizard_hero,bats_ev,minion_giant,knight,lightning,skeletons,the_log
+ 4. Minion Giant Cycle 3.0 | 53.7% | 1128 partidas | 114 jogadores | cannon_ev,ice_wizard_hero,bats_ev,minion_giant,knight,lightning,skeletons,barbarian_barrel
+ 5. Royal Hogs 3.1 com Goblin Hut | 56.3% | 366 partidas | 47 jogadores | fireball,royal_hogs_ev,archer_queen_ev,knight,goblin_hut,skeletons,electro_spirit,barbarian_barrel
+ 6. E-Giant Beatdown com Lightning | 58.4% | 231 partidas | 13 jogadores | baby_dragon_ev,dark_prince_hero,goblin_cage_ev,electro_giant,lightning,ice_wizard,tornado,barbarian_barrel
+ 7. Royal Hogs EQ 2.9 | 52.9% | 2085 partidas | 176 jogadores | cannon,royal_hogs_ev,archer_queen_ev,ice_spirit,earthquake,skeletons,the_log,royal_delivery
+ 8. Royal Hogs EQ 2.9 com Fire Spirit | 64.8% | 105 partidas | 9 jogadores | cannon,royal_hogs_ev,archer_queen_ev,fire_spirit,skeletons,earthquake,royal_delivery,the_log
+ 9. Log Bait com Wall Breakers | 55.3% | 340 partidas | 30 jogadores | goblin_barrel_ev,valkyrie_hero,skeleton_army_ev,cannon,wall_breakers,dart_goblin,ice_spirit,princess
+10. Battle Ram Bridge Spam com Barbarian King | 55.0% | 362 partidas | 54 jogadores | battle_ram_ev,barbarian_king,zap_ev,royal_ghost,ronin,mother_witch,bandit,goblin_demolisher
+11. Archer Queen Bridge Spam com Collector | 53.8% | 541 partidas | 65 jogadores | barbarians,battle_ram_ev,archer_queen_ev,royal_ghost,bandit,arrows,heal_spirit,elixir_collector
+12. PEKKA Ram Rider com Barbarian King | 62.4% | 101 partidas | 15 jogadores | pekka_ev,barbarian_king,zap_ev,ram_rider,bandit,royal_ghost,barbarian_barrel,mother_witch
+13. Royal Hogs EQ com Bomb Tower | 57.0% | 193 partidas | 25 jogadores | earthquake,royal_hogs_ev,archer_queen_ev,skeletons,ice_spirit,royal_delivery,the_log,bomb_tower
+14. X-Bow Siege com Void | 59.8% | 122 partidas | 12 jogadores | knight,tesla_ev,archer_queen_ev,the_log,void,x-bow,electro_spirit,skeletons
+15. Mega Knight Ram Rider com Archers | 60.4% | 111 partidas | 9 jogadores | royal_ghost,mega_knight_ev,archer_queen_ev,void,ram_rider,bandit,archers,zap
+16. Minion Giant com Void | 60.2% | 113 partidas | 8 jogadores | cannon_ev,little_prince,skeletons_ev,minion_giant,void,knight,fire_spirit,barbarian_barrel
+17. Elixir Golem com Rage | 58.0% | 143 partidas | 15 jogadores | skeleton_army_ev,skeleton_king,witch_ev,void,arrows,elixir_golem,rage,night_witch
+18. Log Bait com Rocket | 55.3% | 237 partidas | 16 jogadores | goblin_barrel_ev,knight_hero,skeleton_army_ev,ice_spirit,rocket,the_log,princess,inferno_tower
+19. Graveyard Control com Tesla | 59.0% | 117 partidas | 27 jogadores | tesla_ev,little_prince,knight_ev,skeletons,graveyard,poison,ice_spirit,barbarian_barrel
+20. X-Bow Siege com Fire Spirit | 55.5% | 155 partidas | 25 jogadores | ice_golem,tesla_ev,archer_queen_ev,x-bow,skeletons,fire_spirit,fireball,the_log
+21. Log Bait com Archer Queen | 57.0% | 114 partidas | 13 jogadores | dark_prince,goblin_barrel_ev,archer_queen_ev,barbarians,bandit,princess,rascals,giant_snowball
+22. X-Bow Siege com Fireball | 55.6% | 133 partidas | 15 jogadores | the_log,cannon_ev,archer_queen_ev,ice_golem,skeletons,fireball,x-bow,fire_spirit
+23. Recruits com Mighty Miner | 57.1% | 98 partidas | 5 jogadores | wall_breakers_ev,mighty_miner,royal_recruits_ev,hog_rider,firecracker,fireball,minions,guards
+24. X-Bow Siege com Tesla | 56.6% | 106 partidas | 9 jogadores | knight,tesla_ev,archer_queen_ev,fire_spirit,skeletons,fireball,the_log,x-bow
+25. Minion Giant com Archer Queen | 54.4% | 147 partidas | 16 jogadores | skeletons,knight_ev,archer_queen_ev,bomb_tower,barbarian_barrel,minion_giant,electro_spirit,void
+
+== crown: 0 jogos, 0 decks diferentes, 0 com amostra mínima (50 partidas e 5 jogadores). Mantém a lista de 20/12/2026
+
+== guerra: 163 jogos, 235 decks diferentes, 0 com amostra mínima (40 partidas e 5 jogadores). Mantém a lista de 20/12/2026
+
+== Tipos de partida encontrados (tipo | modo: quantidade, com rodadas, uso)
+pathOfLegend | Ranked1v1_NewArena: 24302, 0, ranked
+competitiveDuel | Competitive_Multideck: 1886, 1886, -
+trail | Challenge_AllCards_EventDeck_NoSet: 1029, 0, -
+friendly | Friendly: 714, 0, -
+clanMate | Friendly: 358, 0, -
+trail | Ladder: 355, 0, -
+boatBattle | ClanWar_BoatBattle: 290, 0, -
+tournament | Tournament: 255, 0, -
+trail | Showdown_Friendly: 237, 0, -
+trail | TeamVsTeam: 213, 0, -
+trail | Crazy_Arena_Legendary: 151, 0, -
+pathOfLegend | Ranked1v1_NewArena2: 99, 0, ranked
+PvP | Ladder: 71, 0, -
+riverRacePvP | CW_Battle_1v1: 64, 0, guerra
+clanMate2v2 | TeamVsTeam: 58, 0, -
+tournament | Draft_Competitive: 56, 0, -
+clanMate | Duel_1v1_Friendly: 52, 52, -
+riverRaceDuel | CW_Duel_1v1: 39, 39, guerra
+tournament | Overtime_Tournament: 28, 0, -
+riverRacePvP | RampUpElixir_Ladder: 25, 0, -
+friendly | Draft_Competitive: 23, 0, -
+tournament | Showdown_Friendly: 21, 0, -
+friendly | 7xElixir_Friendly: 20, 0, -
+tournament | DraftMode: 17, 0, -
+friendly | ClassicDecks_Friendly: 14, 0, -
+clanMate | Draft_Competitive: 13, 0, -
+tournament | 7xElixir_Friendly: 13, 0, -
+tournament | Overtime_Friendly: 11, 0, -
+friendly | PickMode: 9, 0, -
+tournament | Rage_Friendly: 9, 0, -
+quickplay | Friendly: 9, 0, -
+tournament | Duel_1v1_Tournament: 8, 8, -
+friendly | Duel_1v1_Friendly: 7, 7, -
+riverRaceDuelColosseum | CW_Duel_1v1: 7, 7, guerra
+tournament | Duel_1v1_Friendly: 7, 7, -
+tournament | Chaos_1v1_MegaDraft_All: 6, 0, -
+friendly | TripleElixir_Friendly: 6, 0, -
+friendly | MirrorDeck_Friendly: 5, 0, -
+tournament | Chaos_1v1_MegaDraft_S3: 4, 0, -
+friendly | DraftMode: 4, 0, -
+
+== Formato dos tipos mais comuns
+competitiveDuel | Competitive_Multideck -> campos: type,battleTime,isLadderTournament,eventTag,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,trophyChange,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 24 | deckSelection: quadDeckPick | liga: 1
+clanMate | Duel_1v1_Friendly -> campos: type,battleTime,isLadderTournament,eventTag,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 16 | deckSelection: quadDeckPick | liga: 1
+riverRaceDuel | CW_Duel_1v1 -> campos: type,battleTime,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 16 | deckSelection: warDeckPick | liga: 1
+tournament | Duel_1v1_Tournament -> campos: type,battleTime,tournamentTag,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,trophyChange,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 16 | deckSelection: quadDeckPick | liga: 1
+friendly | Duel_1v1_Friendly -> campos: type,battleTime,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 16 | deckSelection: quadDeckPick | liga: 1
+riverRaceDuelColosseum | CW_Duel_1v1 -> campos: type,battleTime,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 16 | deckSelection: warDeckPick | liga: 1
+tournament | Duel_1v1_Friendly -> campos: type,battleTime,tournamentTag,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 24 | deckSelection: quadDeckPick | liga: 1
+pathOfLegend | Ranked1v1_NewArena -> campos: type,battleTime,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,trophyChange,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,elixirLeaked | cartas: 8 | deckSelection: collection | liga: 7
+trail | Challenge_AllCards_EventDeck_NoSet -> campos: type,battleTime,isLadderTournament,eventTag,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,trophyChange,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,elixirLeaked | cartas: 8 | deckSelection: eventDeck | liga: 1
+friendly | Friendly -> campos: type,battleTime,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,elixirLeaked | cartas: 8 | deckSelection: collection | liga: 1
+clanMate | Friendly -> campos: type,battleTime,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,elixirLeaked | cartas: 8 | deckSelection: collection | liga: 1
+trail | Ladder -> campos: type,battleTime,isLadderTournament,eventTag,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,trophyChange,crowns,kingTowerHitPoints,princessTowersHitPoints,cards,supportCards,globalRank,elixirLeaked | cartas: 8 | deckSelection: collection | liga: 1
+
+== evolutionLevel por posição da carta no deck
+1: {"0":13652,"1":35484}
+2: {"0":14988,"1":12727,"2":21421}
+3: {"0":977,"1":46733,"2":1426}
+4: {"0":49136}
+5: {"0":49136}
+6: {"0":49136}
+7: {"0":49136}
+8: {"0":49136}
+
+Teste concluído. O site não foi alterado.
+Tempo: 203 s
