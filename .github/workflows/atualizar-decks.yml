@@ -2,7 +2,12 @@ name: Atualizar decks
 
 on:
   schedule:
-    - cron: '37 9 * * *' # todo dia, por volta de 6h37 no horário de Brasília
+    # O GitHub pode atrasar ou pular um horário. Os seguintes são reserva:
+    # só trabalham se os decks de hoje ainda não saíram. Horários de Brasília:
+    - cron: '37 9 * * *' # 6h37
+    - cron: '17 13 * * *' # 10h17
+    - cron: '47 17 * * *' # 14h47
+    - cron: '23 22 * * *' # 19h23
   workflow_dispatch: # botão "Run workflow"
 
 env:
@@ -17,7 +22,27 @@ permissions:
 concurrency: atualizar-decks
 
 jobs:
+  checar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      rodar: ${{ steps.ver.outputs.rodar }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Ver se os decks de hoje já saíram
+        id: ver
+        run: |
+          hoje=$(node -p "new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })")
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && grep -q "^const ATUALIZADO = \"$hoje\"" dados.js; then
+            echo "Os decks de $hoje já saíram. Nada a fazer."
+            echo "rodar=nao" >> "$GITHUB_OUTPUT"
+          else
+            echo "rodar=sim" >> "$GITHUB_OUTPUT"
+          fi
+
   decks:
+    needs: checar
+    if: needs.checar.outputs.rodar == 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
