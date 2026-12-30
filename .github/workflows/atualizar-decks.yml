@@ -8,7 +8,7 @@ on:
 env:
   # 'nao' = teste: coleta partidas e só escreve rotina/relatorio.txt
   # 'sim' = valendo: também atualiza os decks do site (dados.js)
-  LIGADA: 'nao'
+  LIGADA: 'sim'
 
 permissions:
   contents: write
