@@ -1,125 +1,266 @@
-Relatório da rotina de decks, 29/12/2026, 21:12:37
+Relatório da rotina de decks, 29/12/2026, 21:47:00
 Modo: valendo
 
-Ranking /locations/global/pathoflegend/players: 1000 jogadores
-Jogadores lidos: 1000 (1000 do ranking, 0 sem partidas visíveis)
-Partidas: 24872 lidas hoje, 25085 nos últimos 7 dias
-Pedidos à API: 1003, avisos de limite: 0, falhas: 0
+Topo mundial /locations/global/pathoflegend/players: 1000 jogadores
+Rankings de países: 188 países, 52068 jogadores fora do topo mundial
+Jogadores lidos: 4000 (1000 do topo mundial, 0 sem partidas visíveis)
+Partidas: 99147 lidas hoje, 98948 guardadas (Ranked 7 dias, duelo 21, guerra 14)
+Pedidos à API: 4256, avisos de limite: 0, falhas: 0
 Cartas: 124, níveis lidos do jogo
 
-== ranked: 20533 jogos, 2456 decks diferentes, 76 com amostra mínima (80 partidas e 8 jogadores). Lista nova pronta
- 1. X-Bow Siege com Archer Queen | 54.8% | 728 partidas | 82 jogadores | knight,tesla_ev,archer_queen_ev,x-bow,skeletons,electro_spirit,fireball,the_log
+== ranked: 61724 jogos, 26541 decks diferentes, 125 com amostra mínima (80 partidas e 8 jogadores). Lista nova pronta. Partidas de 24/12 a 29/12/2026
+ 1. Balloon Miner Cycle | 61.5% | 374 partidas | 120 jogadores | musketeer_ev,balloon_hero,skeletons_ev,bomb_tower,giant_snowball,ice_golem,barbarian_barrel,miner
+ 2. Ram Rider Bridge Spam com Barbarian King | 59.2% | 382 partidas | 124 jogadores | executioner_ev,barbarian_king,giant_snowball_ev,ram_rider,ronin,royal_ghost,bomber,freeze
+ 3. Battle Ram Bridge Spam com Barbarian King | 61.1% | 239 partidas | 98 jogadores | lumberjack,barbarian_king,archer_queen_ev,heal_spirit,ronin,mother_witch,rage,battle_ram
+ 4. Royal Hogs Recruits com Archer Queen | 55.9% | 585 partidas | 249 jogadores | royal_hogs,royal_recruits_ev,archer_queen_ev,goblin_cage,zappies,arrows,electro_spirit,barbarian_barrel
+ 5. Giant Skeleton Bridge Spam | 54.5% | 1051 partidas | 474 jogadores | battle_ram_ev,bowler_hero,lumberjack_ev,giant_skeleton,mother_witch,bandit,zappies,arrows
+ 6. PEKKA Bridge Spam | 56.5% | 377 partidas | 132 jogadores | battle_ram_ev,electro_wizard_hero,royal_ghost_ev,pekka,magic_archer,zap,fireball,bandit
+ 7. Lava Hound com Minion Giant | 53.8% | 1134 partidas | 453 jogadores | baby_dragon_ev,mega_minion_hero,zap_ev,lava_hound,minion_giant,void,barbarians,tombstone
+ 8. Log Bait com Evo Skeleton Army | 54.6% | 672 partidas | 242 jogadores | goblin_barrel_ev,knight_hero,skeleton_army_ev,the_log,inferno_tower,ice_spirit,dart_goblin,princess
+ 9. Lavaloon | 61.3% | 160 partidas | 45 jogadores | baby_dragon_ev,mega_minion_hero,zap_ev,lava_hound,balloon,barbarians,fireball,tombstone
+10. Giant Graveyard | 54.3% | 720 partidas | 300 jogadores | witch_ev,bowler_hero,giant_snowball_ev,graveyard,giant,guards,zappies,arrows
+11. Royal Hogs Recruits com Fireball | 63.1% | 130 partidas | 33 jogadores | royal_hogs,royal_recruits_ev,archer_queen_ev,fireball,goblin_cage,zappies,electro_spirit,barbarian_barrel
+12. E-Giant Beatdown com Lightning | 61.1% | 157 partidas | 55 jogadores | bowler,electro_giant_ev,archer_queen_ev,mega_minion,lightning,goblin_cage,tornado,barbarian_barrel
+13. X-Bow Siege com Archer Queen | 54.4% | 655 partidas | 291 jogadores | x-bow,tesla_ev,archer_queen_ev,knight,fireball,skeletons,electro_spirit,the_log
+14. Log Bait com Archer Queen | 61.2% | 152 partidas | 51 jogadores | dark_prince,goblin_barrel_ev,archer_queen_ev,barbarians,bandit,princess,rascals,giant_snowball
+15. Log Bait com Electro Spirit | 67.4% | 86 partidas | 20 jogadores | tesla_ev,knight_hero,princess_ev,electro_spirit,skeletons,the_log,goblin_barrel,rocket
+16. Golem Miner com Skeleton King | 53.9% | 690 partidas | 270 jogadores | skeleton_army_ev,skeleton_king,inferno_dragon_ev,golem,miner,night_witch,goblin_curse,zap
+17. Mortar Bait com Log | 61.6% | 125 partidas | 34 jogadores | skeleton_barrel_ev,ice_wizard_hero,mortar_ev,cannon_cart,fireball,goblin_gang,rascals,the_log
+18. Mega Knight Wall Breakers com Minions | 61.2% | 129 partidas | 38 jogadores | wall_breakers,mega_knight_ev,archer_queen_ev,prince,bandit,minions,arrows,zap
+19. X-Bow Siege com Cannon | 64.4% | 90 partidas | 31 jogadores | cannon,knight_ev,archer_queen_ev,fireball,the_log,x-bow,skeletons,electro_spirit
+20. Bush Bait com Void | 56.9% | 225 partidas | 81 jogadores | skeleton_barrel_ev,skeleton_king,skeleton_army_ev,suspicious_bush,goblin_demolisher,void,barbarians,mother_witch
+21. E-Giant Beatdown com Ronin | 59.0% | 156 partidas | 44 jogadores | electro_giant_ev,bowler_hero,baby_dragon_ev,lightning,ronin,goblin_hut,tornado,barbarian_barrel
+22. Lumberloon com Evo PEKKA | 60.0% | 135 partidas | 48 jogadores | baby_dragon_ev,ice_wizard_hero,pekka_ev,tornado,freeze,lumberjack,balloon,barbarian_barrel
+23. Royal Hogs EQ 2.9 com Electro Spirit | 55.1% | 336 partidas | 152 jogadores | cannon,royal_hogs_ev,archer_queen_ev,royal_delivery,skeletons,the_log,earthquake,electro_spirit
+24. Golem Night Witch | 53.7% | 589 partidas | 227 jogadores | elite_barbarians_ev,mini_pekka_hero,zap_ev,golem,phoenix,night_witch,bomber,arrows
+25. Mortar Bait com Goblin Gang | 53.1% | 784 partidas | 314 jogadores | skeleton_barrel_ev,ice_wizard_hero,mortar_ev,cannon_cart,fireball,goblin_gang,rascals,barbarian_barrel
+
+== topo: 21334 jogos, 2511 decks diferentes, 76 com amostra mínima (80 partidas e 8 jogadores). Lista nova pronta. Partidas de 25/12 a 29/12/2026
+ 1. X-Bow Siege com Archer Queen | 55.1% | 750 partidas | 85 jogadores | knight,tesla_ev,archer_queen_ev,x-bow,skeletons,electro_spirit,fireball,the_log
  2. Minion Giant Cycle com Tesla | 68.0% | 103 partidas | 12 jogadores | tesla_ev,ice_wizard_hero,skeletons_ev,minion_giant,knight,fire_spirit,lightning,barbarian_barrel
- 3. Minion Giant Cycle 3.0 | 53.6% | 1140 partidas | 114 jogadores | cannon_ev,ice_wizard_hero,bats_ev,minion_giant,knight,lightning,skeletons,barbarian_barrel
+ 3. Royal Hogs EQ 2.9 | 53.1% | 2193 partidas | 181 jogadores | cannon,royal_hogs_ev,archer_queen_ev,ice_spirit,earthquake,skeletons,the_log,royal_delivery
  4. E-Giant Beatdown com Lightning | 58.4% | 231 partidas | 13 jogadores | baby_dragon_ev,dark_prince_hero,goblin_cage_ev,electro_giant,lightning,ice_wizard,tornado,barbarian_barrel
- 5. Royal Hogs 3.1 com Goblin Hut | 56.1% | 369 partidas | 47 jogadores | fireball,royal_hogs_ev,archer_queen_ev,knight,goblin_hut,skeletons,electro_spirit,barbarian_barrel
- 6. Royal Hogs EQ 2.9 com Fire Spirit | 65.1% | 106 partidas | 9 jogadores | cannon,royal_hogs_ev,archer_queen_ev,fire_spirit,skeletons,earthquake,royal_delivery,the_log
- 7. Royal Hogs EQ 2.9 | 52.8% | 2127 partidas | 179 jogadores | cannon,royal_hogs_ev,archer_queen_ev,ice_spirit,earthquake,skeletons,the_log,royal_delivery
- 8. Minion Giant Cycle com Log | 57.3% | 260 partidas | 30 jogadores | cannon_ev,ice_wizard_hero,bats_ev,minion_giant,knight,lightning,skeletons,the_log
- 9. X-Bow Siege com Void | 61.1% | 131 partidas | 12 jogadores | knight,tesla_ev,archer_queen_ev,the_log,void,x-bow,electro_spirit,skeletons
-10. Archer Queen Bridge Spam com Collector | 53.9% | 553 partidas | 68 jogadores | barbarians,battle_ram_ev,archer_queen_ev,royal_ghost,bandit,arrows,heal_spirit,elixir_collector
-11. Battle Ram Bridge Spam com Barbarian King | 54.8% | 372 partidas | 56 jogadores | battle_ram_ev,barbarian_king,zap_ev,royal_ghost,ronin,mother_witch,bandit,goblin_demolisher
-12. Log Bait com Wall Breakers | 54.9% | 344 partidas | 31 jogadores | goblin_barrel_ev,valkyrie_hero,skeleton_army_ev,cannon,wall_breakers,dart_goblin,ice_spirit,princess
-13. PEKKA Ram Rider com Barbarian King | 61.8% | 102 partidas | 15 jogadores | pekka_ev,barbarian_king,zap_ev,ram_rider,bandit,royal_ghost,barbarian_barrel,mother_witch
-14. Graveyard Control com Tesla | 59.8% | 122 partidas | 27 jogadores | tesla_ev,little_prince,knight_ev,skeletons,graveyard,poison,ice_spirit,barbarian_barrel
-15. Royal Hogs EQ com Bomb Tower | 56.6% | 196 partidas | 25 jogadores | earthquake,royal_hogs_ev,archer_queen_ev,skeletons,ice_spirit,royal_delivery,the_log,bomb_tower
-16. Mega Knight Ram Rider com Archers | 60.0% | 115 partidas | 11 jogadores | royal_ghost,mega_knight_ev,archer_queen_ev,void,ram_rider,bandit,archers,zap
-17. Log Bait com Rocket | 55.6% | 243 partidas | 16 jogadores | goblin_barrel_ev,knight_hero,skeleton_army_ev,ice_spirit,rocket,the_log,princess,inferno_tower
-18. Elixir Golem com Rage | 57.9% | 145 partidas | 15 jogadores | skeleton_army_ev,skeleton_king,witch_ev,void,arrows,elixir_golem,rage,night_witch
-19. Minion Giant com Void | 59.5% | 116 partidas | 9 jogadores | cannon_ev,little_prince,skeletons_ev,minion_giant,void,knight,fire_spirit,barbarian_barrel
-20. Log Bait com Archer Queen | 57.4% | 115 partidas | 13 jogadores | dark_prince,goblin_barrel_ev,archer_queen_ev,barbarians,bandit,princess,rascals,giant_snowball
-21. Minion Giant com Archer Queen | 55.1% | 156 partidas | 16 jogadores | skeletons,knight_ev,archer_queen_ev,bomb_tower,barbarian_barrel,minion_giant,electro_spirit,void
-22. X-Bow Siege com Fire Spirit | 55.1% | 158 partidas | 27 jogadores | ice_golem,tesla_ev,archer_queen_ev,x-bow,skeletons,fire_spirit,fireball,the_log
-23. X-Bow Siege com Fireball | 55.6% | 133 partidas | 15 jogadores | the_log,cannon_ev,archer_queen_ev,ice_golem,skeletons,fireball,x-bow,fire_spirit
-24. Bush Bait com Barbarians | 57.8% | 90 partidas | 10 jogadores | skeleton_barrel_ev,skeleton_king,barbarians_ev,suspicious_bush,goblin_demolisher,void,mother_witch,zappies
-25. X-Bow Siege com Tesla | 56.6% | 106 partidas | 9 jogadores | knight,tesla_ev,archer_queen_ev,fire_spirit,skeletons,fireball,the_log,x-bow
+ 5. Royal Hogs EQ 2.9 com Fire Spirit | 64.5% | 110 partidas | 9 jogadores | cannon,royal_hogs_ev,archer_queen_ev,fire_spirit,skeletons,earthquake,royal_delivery,the_log
+ 6. Minion Giant Cycle com Log | 57.3% | 267 partidas | 30 jogadores | cannon_ev,ice_wizard_hero,bats_ev,minion_giant,knight,lightning,skeletons,the_log
+ 7. Royal Hogs 3.1 com Goblin Hut | 55.8% | 380 partidas | 48 jogadores | fireball,royal_hogs_ev,archer_queen_ev,knight,goblin_hut,skeletons,electro_spirit,barbarian_barrel
+ 8. Minion Giant Cycle 3.0 | 53.3% | 1169 partidas | 114 jogadores | cannon_ev,ice_wizard_hero,bats_ev,minion_giant,knight,lightning,skeletons,barbarian_barrel
+ 9. Archer Queen Bridge Spam com Collector | 54.2% | 590 partidas | 70 jogadores | barbarians,battle_ram_ev,archer_queen_ev,royal_ghost,bandit,arrows,heal_spirit,elixir_collector
+10. X-Bow Siege com Void | 61.4% | 132 partidas | 12 jogadores | knight,tesla_ev,archer_queen_ev,the_log,void,x-bow,electro_spirit,skeletons
+11. Royal Hogs EQ com Bomb Tower | 57.5% | 219 partidas | 25 jogadores | earthquake,royal_hogs_ev,archer_queen_ev,skeletons,ice_spirit,royal_delivery,the_log,bomb_tower
+12. Battle Ram Bridge Spam com Barbarian King | 55.1% | 383 partidas | 57 jogadores | battle_ram_ev,barbarian_king,zap_ev,royal_ghost,ronin,mother_witch,bandit,goblin_demolisher
+13. Minion Giant com Void | 60.5% | 124 partidas | 10 jogadores | cannon_ev,little_prince,skeletons_ev,minion_giant,void,knight,fire_spirit,barbarian_barrel
+14. PEKKA Ram Rider com Barbarian King | 61.8% | 102 partidas | 15 jogadores | pekka_ev,barbarian_king,zap_ev,ram_rider,bandit,royal_ghost,barbarian_barrel,mother_witch
+15. Graveyard Control com Tesla | 59.1% | 127 partidas | 27 jogadores | tesla_ev,little_prince,knight_ev,skeletons,graveyard,poison,ice_spirit,barbarian_barrel
+16. Log Bait com Wall Breakers | 54.2% | 356 partidas | 31 jogadores | goblin_barrel_ev,valkyrie_hero,skeleton_army_ev,cannon,wall_breakers,dart_goblin,ice_spirit,princess
+17. Elixir Golem com Rage | 57.8% | 147 partidas | 16 jogadores | skeleton_army_ev,skeleton_king,witch_ev,void,arrows,elixir_golem,rage,night_witch
+18. Mega Knight Ram Rider com Archers | 59.0% | 117 partidas | 11 jogadores | royal_ghost,mega_knight_ev,archer_queen_ev,void,ram_rider,bandit,archers,zap
+19. Mega Knight Wall Breakers com Goblin Gang | 58.8% | 119 partidas | 12 jogadores | wall_breakers,mega_knight_ev,archer_queen_ev,prince,bandit,arrows,goblin_gang,zap
+20. Minion Giant com Archer Queen | 56.6% | 166 partidas | 16 jogadores | skeletons,knight_ev,archer_queen_ev,bomb_tower,barbarian_barrel,minion_giant,electro_spirit,void
+21. Log Bait com Rocket | 54.4% | 250 partidas | 16 jogadores | goblin_barrel_ev,knight_hero,skeleton_army_ev,ice_spirit,rocket,the_log,princess,inferno_tower
+22. Log Bait com Archer Queen | 57.4% | 115 partidas | 13 jogadores | dark_prince,goblin_barrel_ev,archer_queen_ev,barbarians,bandit,princess,rascals,giant_snowball
+23. X-Bow Siege com Fire Spirit | 57.4% | 108 partidas | 9 jogadores | knight,tesla_ev,archer_queen_ev,fire_spirit,skeletons,fireball,the_log,x-bow
+24. X-Bow Siege com Tesla | 55.3% | 159 partidas | 28 jogadores | ice_golem,tesla_ev,archer_queen_ev,x-bow,skeletons,fire_spirit,fireball,the_log
+25. X-Bow Siege com Fireball | 55.6% | 133 partidas | 15 jogadores | the_log,cannon_ev,archer_queen_ev,ice_golem,skeletons,fireball,x-bow,fire_spirit
 
-== crown: 4389 jogos, 2572 decks diferentes, 17 com amostra mínima (50 partidas e 5 jogadores). Mantém a lista de 20/12/2026
- 1. Bush Bait com Void | 59.9% | 444 partidas | 158 jogadores | skeleton_barrel_ev,skeleton_king,skeleton_army_ev,suspicious_bush,goblin_demolisher,void,mother_witch,zappies
- 2. Royal Hogs 3.1 com Goblin Hut | 68.9% | 135 partidas | 44 jogadores | skeletons,royal_hogs_ev,archer_queen_ev,goblin_hut,knight,fireball,electro_spirit,barbarian_barrel
- 3. Archer Queen Bridge Spam com Collector | 67.4% | 92 partidas | 30 jogadores | barbarians,battle_ram_ev,archer_queen_ev,royal_ghost,bandit,arrows,heal_spirit,elixir_collector
- 4. Royal Hogs EQ 2.9 | 60.0% | 175 partidas | 75 jogadores | cannon,royal_hogs_ev,archer_queen_ev,skeletons,ice_spirit,the_log,earthquake,royal_delivery
- 5. Royal Hogs EQ com Bomb Tower | 66.7% | 81 partidas | 23 jogadores | earthquake,royal_hogs_ev,archer_queen_ev,skeletons,ice_spirit,royal_delivery,the_log,bomb_tower
- 6. Log Bait com Electro Spirit | 74.0% | 50 partidas | 7 jogadores | goblin_barrel_ev,valkyrie_hero,skeleton_army_ev,bomb_tower,dart_goblin,princess,electro_spirit,wall_breakers
- 7. Minion Giant Cycle com Log | 60.3% | 121 partidas | 49 jogadores | cannon_ev,ice_wizard_hero,bats_ev,minion_giant,knight,lightning,skeletons,the_log
- 8. Minion Giant Cycle 3.0 | 59.3% | 123 partidas | 53 jogadores | cannon_ev,ice_wizard_hero,bats_ev,minion_giant,knight,lightning,skeletons,barbarian_barrel
- 9. Minion Giant Cycle com Goblins | 66.7% | 63 partidas | 17 jogadores | bats_ev,ice_wizard_hero,cannon_ev,minion_giant,knight,goblins,lightning,the_log
-10. Log Bait com Wall Breakers | 53.2% | 109 partidas | 57 jogadores | skeleton_army_ev,valkyrie_hero,goblin_barrel_ev,ice_spirit,dart_goblin,cannon,wall_breakers,princess
-11. Royal Hogs com Royal Ghost | 51.2% | 84 partidas | 36 jogadores | berserker,royal_hogs_ev,archer_queen_ev,royal_ghost,fireball,goblin_hut,electro_spirit,barbarian_barrel
-12. Splashyard com Evo Furnace | 50.9% | 53 partidas | 20 jogadores | furnace_ev,ice_wizard_hero,knight_ev,graveyard,poison,goblin_hut,skeletons,barbarian_barrel
-13. Battle Ram Bridge Spam com Barbarian King | 50.0% | 54 partidas | 31 jogadores | battle_ram_ev,barbarian_king,zap_ev,mother_witch,ronin,royal_ghost,hunter,bandit
-14. Giant Skeleton Bridge Spam | 50.0% | 114 partidas | 86 jogadores | battle_ram_ev,bowler_hero,lumberjack_ev,giant_skeleton,mother_witch,bandit,zappies,arrows
-15. Lava Hound com Minion Giant | 46.3% | 54 partidas | 27 jogadores | baby_dragon_ev,mega_minion_hero,zap_ev,lava_hound,minion_giant,tombstone,void,barbarians
-16. Ram Rider Bridge Spam com Barbarian King | 46.0% | 50 partidas | 15 jogadores | baby_dragon_ev,barbarian_king,knight_ev,ram_rider,void,bomber,skeletons,rage
-17. Giant Graveyard | 39.6% | 53 partidas | 27 jogadores | witch_ev,bowler_hero,giant_snowball_ev,giant,guards,zappies,arrows,graveyard
+== pop: 61724 jogos, 26541 decks diferentes, 232 com amostra mínima (40 partidas e 8 jogadores). Lista nova pronta. Partidas de 24/12 a 29/12/2026
+ 1. Royal Hogs EQ 2.9 | 50.6% | 3657 partidas | 1449 jogadores | earthquake,royal_hogs_ev,archer_queen_ev,skeletons,ice_spirit,royal_delivery,the_log,cannon
+ 2. Bush Bait com Skeleton King | 51.7% | 2055 partidas | 847 jogadores | skeleton_barrel_ev,skeleton_king,skeleton_army_ev,suspicious_bush,goblin_demolisher,void,mother_witch,zappies
+ 3. Barbarian King Bridge Spam | 49.0% | 1608 partidas | 770 jogadores | wizard_ev,barbarian_king,zap_ev,ram_rider,void,royal_ghost,bandit,barbarian_barrel
+ 4. Lava Hound com Minion Giant | 53.8% | 1134 partidas | 453 jogadores | baby_dragon_ev,mega_minion_hero,zap_ev,lava_hound,minion_giant,void,barbarians,tombstone
+ 5. Minion Giant Cycle 3.0 | 50.2% | 1103 partidas | 507 jogadores | cannon_ev,ice_wizard_hero,bats_ev,minion_giant,knight,lightning,skeletons,barbarian_barrel
+ 6. Giant Skeleton Bridge Spam | 54.5% | 1051 partidas | 474 jogadores | battle_ram_ev,bowler_hero,lumberjack_ev,giant_skeleton,mother_witch,bandit,zappies,arrows
+ 7. Royal Hogs 3.1 com Goblin Hut | 50.6% | 960 partidas | 449 jogadores | knight,royal_hogs_ev,archer_queen_ev,fireball,goblin_hut,skeletons,electro_spirit,barbarian_barrel
+ 8. Elixir Golem com Void | 51.6% | 836 partidas | 337 jogadores | skeleton_army_ev,skeleton_king,witch_ev,elixir_golem,void,night_witch,goblin_curse,arrows
+ 9. Mortar Bait com Goblin Gang | 53.1% | 784 partidas | 314 jogadores | skeleton_barrel_ev,ice_wizard_hero,mortar_ev,cannon_cart,fireball,goblin_gang,rascals,barbarian_barrel
+10. Log Bait com Wall Breakers | 47.7% | 763 partidas | 286 jogadores | goblin_barrel_ev,valkyrie_hero,skeleton_army_ev,wall_breakers,princess,dart_goblin,ice_spirit,cannon
+11. Hog Cycle 2.6 | 51.2% | 738 partidas | 292 jogadores | cannon_ev,musketeer_hero,skeletons_ev,ice_spirit,fireball,ice_golem,the_log,hog_rider
+12. Giant Graveyard | 54.3% | 720 partidas | 300 jogadores | witch_ev,bowler_hero,giant_snowball_ev,graveyard,giant,guards,zappies,arrows
+13. Golem Miner com Skeleton King | 53.9% | 690 partidas | 270 jogadores | skeleton_army_ev,skeleton_king,inferno_dragon_ev,golem,miner,night_witch,goblin_curse,zap
+14. Archer Queen Bridge Spam com Collector | 51.8% | 677 partidas | 316 jogadores | barbarians,battle_ram_ev,archer_queen_ev,royal_ghost,bandit,arrows,heal_spirit,elixir_collector
+15. Log Bait com Evo Skeleton Army | 54.6% | 672 partidas | 242 jogadores | goblin_barrel_ev,knight_hero,skeleton_army_ev,the_log,inferno_tower,ice_spirit,dart_goblin,princess
+16. X-Bow Siege com Archer Queen | 54.4% | 655 partidas | 291 jogadores | x-bow,tesla_ev,archer_queen_ev,knight,fireball,skeletons,electro_spirit,the_log
+17. Elixir Golem com Void e Rage | 50.4% | 637 partidas | 272 jogadores | skeleton_army_ev,skeleton_king,witch_ev,elixir_golem,void,night_witch,goblin_curse,rage
+18. Golem Night Witch | 53.7% | 589 partidas | 227 jogadores | elite_barbarians_ev,mini_pekka_hero,zap_ev,golem,phoenix,night_witch,bomber,arrows
+19. Royal Hogs Recruits com Archer Queen | 55.9% | 585 partidas | 249 jogadores | royal_hogs,royal_recruits_ev,archer_queen_ev,goblin_cage,zappies,arrows,electro_spirit,barbarian_barrel
+20. Goblin Drill Cycle com Archer Queen | 44.4% | 552 partidas | 280 jogadores | void,goblin_drill_ev,archer_queen_ev,knight,fire_spirit,skeletons,giant_snowball,bomb_tower
+21. Battle Ram Bridge Spam com Ronin | 53.4% | 551 partidas | 250 jogadores | battle_ram_ev,barbarian_king,zap_ev,goblin_demolisher,mother_witch,ronin,royal_ghost,bandit
+22. Royal Giant Cycle 3.0 | 48.5% | 518 partidas | 187 jogadores | royal_giant_ev,barbarian_barrel_hero,royal_ghost_ev,fisherman,hunter,fireball,skeletons,electro_spirit
+23. Ram Rider Bridge Spam com Void | 51.5% | 489 partidas | 257 jogadores | baby_dragon_ev,barbarian_king,knight_ev,ram_rider,void,bomber,skeletons,rage
+24. Log Bait clássico | 45.8% | 463 partidas | 209 jogadores | goblin_barrel_ev,knight_hero,princess_ev,the_log,goblin_gang,inferno_tower,rocket,ice_spirit
+25. Hog EQ Cycle com Barbarian Barrel | 48.6% | 426 partidas | 188 jogadores | firecracker_ev,mighty_miner,tesla_ev,hog_rider,earthquake,skeletons,electro_spirit,barbarian_barrel
 
-== guerra: 163 jogos, 235 decks diferentes, 0 com amostra mínima (40 partidas e 5 jogadores). Mantém a lista de 20/12/2026
+== crown: 13875 jogos, 8447 decks diferentes, 106 com amostra mínima (25 partidas e 4 jogadores). Lista nova pronta. Partidas de 25/12 a 28/12/2026
+ 1. Royal Hogs EQ com Bomb Tower | 67.9% | 162 partidas | 39 jogadores | earthquake,royal_hogs_ev,archer_queen_ev,skeletons,ice_spirit,royal_delivery,the_log,bomb_tower
+ 2. Royal Hogs 3.1 com Goblin Hut | 63.3% | 248 partidas | 102 jogadores | knight,royal_hogs_ev,archer_queen_ev,fireball,goblin_hut,skeletons,electro_spirit,barbarian_barrel
+ 3. Bush Bait com Skeleton King | 56.9% | 821 partidas | 320 jogadores | skeleton_barrel_ev,skeleton_king,skeleton_army_ev,suspicious_bush,goblin_demolisher,void,mother_witch,zappies
+ 4. Royal Hogs com Archer Queen | 73.9% | 69 partidas | 4 jogadores | ice_spirit,royal_hogs_ev,archer_queen_ev,goblin_hut,berserker,royal_ghost,barbarian_barrel,fireball
+ 5. Archer Queen Bridge Spam com Collector | 63.2% | 152 partidas | 63 jogadores | barbarians,battle_ram_ev,archer_queen_ev,royal_ghost,bandit,arrows,heal_spirit,elixir_collector
+ 6. Minion Giant Cycle com Log | 60.0% | 180 partidas | 81 jogadores | cannon_ev,ice_wizard_hero,bats_ev,minion_giant,knight,lightning,skeletons,the_log
+ 7. Ram Rider Bridge Spam com Barbarian King | 68.4% | 76 partidas | 25 jogadores | wizard_ev,barbarian_king,zap_ev,ram_rider,royal_ghost,guards,bats,electro_spirit
+ 8. Bush Bait com Zappies | 80.0% | 40 partidas | 4 jogadores | skeleton_army_ev,skeleton_king,skeleton_barrel_ev,suspicious_bush,zappies,mother_witch,goblin_demolisher,princess
+ 9. Log Bait com Electro Spirit | 73.1% | 52 partidas | 9 jogadores | goblin_barrel_ev,valkyrie_hero,skeleton_army_ev,bomb_tower,dart_goblin,princess,electro_spirit,wall_breakers
+10. Minion Giant Cycle com Goblins | 66.2% | 65 partidas | 18 jogadores | bats_ev,ice_wizard_hero,cannon_ev,minion_giant,knight,goblins,lightning,the_log
+11. Bush Bait com Rascals | 70.8% | 48 partidas | 12 jogadores | skeleton_barrel_ev,goblins_hero,royal_ghost_ev,dart_goblin,rascals,suspicious_bush,rocket,the_log
+12. Minion Giant Cycle 3.0 | 55.8% | 249 partidas | 123 jogadores | cannon_ev,ice_wizard_hero,bats_ev,minion_giant,knight,lightning,skeletons,barbarian_barrel
+13. Giant Skeleton Bridge Spam | 54.2% | 469 partidas | 289 jogadores | battle_ram_ev,bowler_hero,lumberjack_ev,giant_skeleton,mother_witch,bandit,zappies,arrows
+14. PEKKA Ram Rider com Barbarian King | 68.9% | 45 partidas | 19 jogadores | pekka_ev,barbarian_king,zap_ev,bandit,barbarian_barrel,ram_rider,mother_witch,royal_ghost
+15. Lavaloon | 68.1% | 47 partidas | 15 jogadores | baby_dragon_ev,mega_minion_hero,zap_ev,barbarians,tombstone,fireball,lava_hound,balloon
+16. Royal Hogs com Royal Ghost | 78.6% | 28 partidas | 8 jogadores | royal_ghost,royal_hogs_ev,archer_queen_ev,fireball,barbarian_barrel,skeletons,goblin_hut,electro_spirit
+17. Royal Hogs com Log | 68.3% | 41 partidas | 11 jogadores | knight,royal_hogs_ev,archer_queen_ev,fireball,goblin_hut,skeletons,electro_spirit,the_log
+18. Royal Hogs EQ 2.9 | 53.6% | 453 partidas | 237 jogadores | earthquake,royal_hogs_ev,archer_queen_ev,skeletons,ice_spirit,royal_delivery,the_log,cannon
+19. Golem Night Witch | 59.7% | 77 partidas | 40 jogadores | elite_barbarians_ev,mini_pekka_hero,zap_ev,golem,night_witch,arrows,bomber,phoenix
+20. Royal Hogs EQ com Goblins | 72.4% | 29 partidas | 13 jogadores | cannon,royal_hogs_ev,archer_queen_ev,goblins,ice_spirit,the_log,earthquake,royal_delivery
+21. Archer Queen Bridge Spam com Lumberjack | 62.7% | 51 partidas | 11 jogadores | barbarians,lumberjack_ev,archer_queen_ev,royal_ghost,bandit,battle_ram,heal_spirit,mother_witch
+22. Battle Ram Bridge Spam com Mother Witch | 57.0% | 107 partidas | 60 jogadores | battle_ram_ev,barbarian_king,zap_ev,mother_witch,ronin,royal_ghost,hunter,bandit
+23. Splashyard | 70.4% | 27 partidas | 6 jogadores | baby_dragon_ev,ice_wizard_hero,knight_ev,graveyard,tornado,barbarian_barrel,poison,tombstone
+24. Mega Knight Wall Breakers com Goblin Gang | 69.0% | 29 partidas | 15 jogadores | prince,mega_knight_ev,archer_queen_ev,wall_breakers,bandit,goblin_gang,zap,arrows
+25. Ram Rider Bridge Spam com Lumberjack | 63.4% | 41 partidas | 28 jogadores | lumberjack_ev,barbarian_king,royal_ghost_ev,ram_rider,mother_witch,arrows,zappies,heal_spirit
+
+== guerra: 1936 jogos, 2708 decks diferentes, 0 com amostra mínima (40 partidas e 5 jogadores). Mantém a lista de 20/12/2026. Partidas de 24/12 a 29/12/2026
+
+== Estilos de Ranked: topo mundial (21334 jogos) x público geral (61724 jogos)
+Ram Rider Bridge Spam: uso 6.5% x 7.4%, vitória 47.8% x 50.4%
+PEKKA Bridge Spam: uso 6.1% x 7.4%, vitória 51.1% x 52.2%
+Royal Hogs: uso 8.8% x 6.9%, vitória 54.0% x 50.3%
+Log Bait: uso 6.3% x 6.7%, vitória 51.3% x 48.2%
+Golem Beatdown: uso 4.2% x 6.3%, vitória 47.0% x 49.8%
+Mega Knight: uso 4.8% x 5.8%, vitória 50.0% x 49.0%
+Hog Cycle: uso 5.3% x 5.2%, vitória 47.3% x 47.7%
+E-Giant Beatdown: uso 4.5% x 4.2%, vitória 50.2% x 51.9%
+Graveyard Control: uso 4.0% x 4.1%, vitória 50.6% x 49.8%
+Giant Skeleton Bridge Spam: uso 1.2% x 4.0%, vitória 46.3% x 51.4%
+Battle Ram Bridge Spam: uso 4.9% x 3.9%, vitória 51.1% x 51.6%
+Recruits: uso 2.8% x 3.8%, vitória 49.1% x 51.2%
+Bush Bait: uso 3.5% x 3.5%, vitória 48.9% x 52.5%
+Minion Giant: uso 7.6% x 3.4%, vitória 52.9% x 48.6%
+Elixir Golem: uso 2.9% x 3.3%, vitória 47.6% x 49.1%
+Goblin Drill Cycle: uso 4.9% x 3.0%, vitória 50.1% x 45.8%
+Giant Beatdown: uso 3.0% x 2.8%, vitória 48.4% x 51.9%
+Mortar Bait: uso 1.1% x 2.6%, vitória 51.1% x 51.6%
+X-Bow Siege: uso 5.5% x 2.4%, vitória 53.9% x 50.5%
+Lava Hound: uso 2.9% x 2.1%, vitória 46.4% x 51.3%
+Lumberloon: uso 0.6% x 2.0%, vitória 36.6% x 51.6%
+Goblin Giant Beatdown: uso 1.1% x 1.5%, vitória 46.7% x 50.1%
+Royal Giant: uso 2.3% x 1.5%, vitória 49.9% x 45.0%
+Balloon Cycle: uso 1.5% x 1.3%, vitória 46.6% x 54.6%
+Lavaloon: uso 1.2% x 1.3%, vitória 49.1% x 49.9%
+Mortar Siege: uso 0.8% x 0.9%, vitória 49.0% x 46.0%
+Skeleton Barrel Bait: uso 0.3% x 0.8%, vitória 49.1% x 47.7%
+Outros: uso 0.3% x 0.8%, vitória 44.6% x 42.7%
+Three Musketeers: uso 0.3% x 0.5%, vitória 39.0% x 47.7%
+Wall Breakers Cycle: uso 0.6% x 0.4%, vitória 43.8% x 46.7%
+Miner Control: uso 0.2% x 0.2%, vitória 42.7% x 37.3%
+Sparky: uso 0.0% x 0.2%, vitória 0.0% x 44.9%
+
+== Decks mais jogados: topo mundial
+2253 partidas, 52.8%: archer_queen,cannon,earthquake,ice_spirit,royal_delivery,royal_hogs,skeletons,the_log
+1170 partidas, 53.2%: barbarian_barrel,bats,cannon,ice_wizard,knight,lightning,minion_giant,skeletons
+827 partidas, 46.8%: baby_dragon,barbarians,lava_hound,mega_minion,minion_giant,tombstone,void,zap
+813 partidas, 53.6%: archer_queen,electro_spirit,fireball,knight,skeletons,tesla,the_log,x-bow
+759 partidas, 48.7%: goblin_demolisher,mother_witch,skeleton_army,skeleton_barrel,skeleton_king,suspicious_bush,void,zappies
+726 partidas, 46.0%: cannon,fireball,hog_rider,ice_golem,ice_spirit,musketeer,skeletons,the_log
+624 partidas, 54.0%: archer_queen,arrows,bandit,barbarians,battle_ram,elixir_collector,heal_spirit,royal_ghost
+553 partidas, 47.4%: baby_dragon,barbarian_king,bomber,knight,rage,ram_rider,skeletons,void
+471 partidas, 48.2%: bandit,barbarian_barrel,barbarian_king,ram_rider,royal_ghost,void,wizard,zap
+455 partidas, 48.4%: bomb_tower,fire_spirit,giant_snowball,goblin_drill,knight,little_prince,skeletons,void
+422 partidas, 49.5%: barbarian_barrel,electro_spirit,fireball,fisherman,hunter,royal_ghost,royal_giant,skeletons
+421 partidas, 49.9%: baby_dragon,bandit,barbarian_barrel,electro_wizard,giant_snowball,lightning,pekka,ram_rider
+415 partidas, 50.6%: archer_queen,bomb_tower,fire_spirit,giant_snowball,goblin_drill,knight,skeletons,void
+392 partidas, 50.3%: arrows,bowler,giant,giant_snowball,graveyard,guards,witch,zappies
+384 partidas, 55.5%: archer_queen,barbarian_barrel,electro_spirit,fireball,goblin_hut,knight,royal_hogs,skeletons
+
+== Decks mais jogados: público geral
+3863 partidas, 50.2%: archer_queen,cannon,earthquake,ice_spirit,royal_delivery,royal_hogs,skeletons,the_log
+2061 partidas, 51.6%: goblin_demolisher,mother_witch,skeleton_army,skeleton_barrel,skeleton_king,suspicious_bush,void,zappies
+1797 partidas, 48.5%: bandit,barbarian_barrel,barbarian_king,ram_rider,royal_ghost,void,wizard,zap
+1173 partidas, 54.0%: baby_dragon,barbarians,lava_hound,mega_minion,minion_giant,tombstone,void,zap
+1165 partidas, 50.0%: barbarian_barrel,bats,cannon,ice_wizard,knight,lightning,minion_giant,skeletons
+1068 partidas, 48.8%: cannon,fireball,hog_rider,ice_golem,ice_spirit,musketeer,skeletons,the_log
+1065 partidas, 54.5%: arrows,bandit,battle_ram,bowler,giant_skeleton,lumberjack,mother_witch,zappies
+1024 partidas, 50.5%: archer_queen,barbarian_barrel,electro_spirit,fireball,goblin_hut,knight,royal_hogs,skeletons
+934 partidas, 48.2%: cannon,dart_goblin,goblin_barrel,ice_spirit,princess,skeleton_army,valkyrie,wall_breakers
+843 partidas, 51.5%: arrows,elixir_golem,goblin_curse,night_witch,skeleton_army,skeleton_king,void,witch
+818 partidas, 52.9%: arrows,bowler,giant,giant_snowball,graveyard,guards,witch,zappies
+803 partidas, 53.9%: archer_queen,electro_spirit,fireball,knight,skeletons,tesla,the_log,x-bow
+799 partidas, 52.7%: barbarian_barrel,cannon_cart,fireball,goblin_gang,ice_wizard,mortar,rascals,skeleton_barrel
+739 partidas, 57.8%: balloon,barbarian_barrel,bomb_tower,giant_snowball,ice_golem,miner,musketeer,skeletons
+715 partidas, 54.5%: dart_goblin,goblin_barrel,ice_spirit,inferno_tower,knight,princess,skeleton_army,the_log
+
+== Jogos de duelo por dia
+sex., 18/12: 5
+sáb., 19/12: 48
+dom., 20/12: 22
+seg., 21/12: 4
+sex., 25/12: 1047
+sáb., 26/12: 2881
+dom., 27/12: 7217
+seg., 28/12: 2730
 
 == Tipos de partida encontrados (tipo | modo: quantidade, com rodadas, uso)
-pathOfLegend | Ranked1v1_NewArena: 24308, 0, ranked
-competitiveDuel | Competitive_Multideck: 1908, 1908, crown
-trail | Challenge_AllCards_EventDeck_NoSet: 1018, 0, -
-friendly | Friendly: 745, 0, -
-trail | Ladder: 361, 0, -
-clanMate | Friendly: 352, 0, -
-boatBattle | ClanWar_BoatBattle: 309, 0, -
-tournament | Tournament: 250, 0, -
-trail | Showdown_Friendly: 227, 0, -
-trail | TeamVsTeam: 213, 0, -
-trail | Crazy_Arena_Legendary: 126, 0, -
-pathOfLegend | Ranked1v1_NewArena2: 99, 0, ranked
-PvP | Ladder: 71, 0, -
-riverRacePvP | CW_Battle_1v1: 64, 0, guerra
-clanMate2v2 | TeamVsTeam: 56, 0, -
-tournament | Draft_Competitive: 56, 0, -
-clanMate | Duel_1v1_Friendly: 52, 52, -
-riverRaceDuel | CW_Duel_1v1: 38, 38, guerra
-tournament | Overtime_Tournament: 28, 0, -
-riverRacePvP | RampUpElixir_Ladder: 23, 0, -
-friendly | Draft_Competitive: 23, 0, -
-tournament | Showdown_Friendly: 21, 0, -
-friendly | 7xElixir_Friendly: 20, 0, -
-tournament | DraftMode: 17, 0, -
-friendly | ClassicDecks_Friendly: 14, 0, -
-clanMate | Draft_Competitive: 13, 0, -
-friendly | PickMode: 13, 0, -
-tournament | 7xElixir_Friendly: 13, 0, -
-tournament | Rage_Friendly: 9, 0, -
-quickplay | Friendly: 9, 0, -
-tournament | Duel_1v1_Friendly: 8, 8, -
-tournament | Duel_1v1_Tournament: 8, 8, -
-tournament | Overtime_Friendly: 7, 0, -
-riverRaceDuelColosseum | CW_Duel_1v1: 6, 6, guerra
-tournament | Chaos_1v1_MegaDraft_All: 6, 0, -
-friendly | TripleElixir_Friendly: 6, 0, -
-friendly | Duel_1v1_Friendly: 5, 5, -
-friendly | MirrorDeck_Friendly: 5, 0, -
-tournament | Chaos_1v1_MegaDraft_S3: 4, 0, -
-friendly | Touchdown_Draft: 4, 0, -
+pathOfLegend | Ranked1v1_NewArena: 88057, 0, ranked
+trail | Ladder: 7106, 0, -
+competitiveDuel | Competitive_Multideck: 5721, 5721, crown
+trail | Challenge_AllCards_EventDeck_NoSet: 4754, 0, -
+boatBattle | ClanWar_BoatBattle: 3527, 0, -
+trail | Showdown_Friendly: 3367, 0, -
+trail | Crazy_Arena_Legendary: 2747, 0, -
+trail | TeamVsTeam: 2480, 0, -
+friendly | Friendly: 1552, 0, -
+riverRacePvP | CW_Battle_1v1: 859, 0, guerra
+clanMate | Friendly: 657, 0, -
+tournament | Tournament: 441, 0, -
+riverRacePvP | RampUpElixir_Ladder: 402, 0, -
+riverRaceDuel | CW_Duel_1v1: 317, 317, guerra
+PvP | Ladder: 255, 0, -
+clanMate2v2 | TeamVsTeam: 178, 0, -
+friendly | Draft_Competitive: 167, 0, -
+riverRaceDuelColosseum | CW_Duel_1v1: 129, 129, guerra
+tournament | Draft_Competitive: 119, 0, -
+pathOfLegend | Ranked1v1_NewArena2: 111, 0, ranked
+friendly | ClassicDecks_Friendly: 99, 0, -
+friendly | PickMode: 75, 0, -
+clanMate | Duel_1v1_Friendly: 68, 68, -
+tournament | DraftMode: 66, 0, -
+friendly | DraftMode: 50, 0, -
+tournament | Showdown_Friendly: 43, 0, -
+friendly | 7xElixir_Friendly: 41, 0, -
+tournament | Overtime_Tournament: 40, 0, -
+riverRacePvP | Touchdown_ClanWar: 39, 0, -
+tournament | TripleElixir_Friendly: 35, 0, -
+tournament | 7xElixir_Friendly: 35, 0, -
+tournament | Duel_1v1_Friendly: 31, 31, -
+tournament | Duel_1v1_Tournament: 31, 31, -
+clanMate | Draft_Competitive: 28, 0, -
+quickplay | Friendly: 26, 0, -
+tournament | ClassicDecks_Friendly: 26, 0, -
+friendly | Duel_1v1_Friendly: 25, 25, -
+tournament | Overtime_Friendly: 23, 0, -
+tournament | Rage_Friendly: 20, 0, -
+friendly | Touchdown_Draft: 19, 0, -
 
 == Formato dos tipos mais comuns
-competitiveDuel | Competitive_Multideck -> campos: type,battleTime,isLadderTournament,eventTag,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,trophyChange,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 24 | deckSelection: quadDeckPick | liga: 1 | eventTag: #80QCYUQL
-clanMate | Duel_1v1_Friendly -> campos: type,battleTime,isLadderTournament,eventTag,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 16 | deckSelection: quadDeckPick | liga: 1 | eventTag: #80PQQR8G
+competitiveDuel | Competitive_Multideck -> campos: type,battleTime,isLadderTournament,eventTag,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 24 | deckSelection: quadDeckPick | liga: 1 | eventTag: #80QCYUQL
 riverRaceDuel | CW_Duel_1v1 -> campos: type,battleTime,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 16 | deckSelection: warDeckPick | liga: 1 | eventTag: undefined
+riverRaceDuelColosseum | CW_Duel_1v1 -> campos: type,battleTime,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 24 | deckSelection: warDeckPick | liga: 1 | eventTag: undefined
+clanMate | Duel_1v1_Friendly -> campos: type,battleTime,isLadderTournament,eventTag,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 24 | deckSelection: quadDeckPick | liga: 1 | eventTag: #80PQQR8G
 tournament | Duel_1v1_Friendly -> campos: type,battleTime,tournamentTag,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 24 | deckSelection: quadDeckPick | liga: 1 | eventTag: undefined
 tournament | Duel_1v1_Tournament -> campos: type,battleTime,tournamentTag,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,trophyChange,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 16 | deckSelection: quadDeckPick | liga: 1 | eventTag: undefined
-riverRaceDuelColosseum | CW_Duel_1v1 -> campos: type,battleTime,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 16 | deckSelection: warDeckPick | liga: 1 | eventTag: undefined
 friendly | Duel_1v1_Friendly -> campos: type,battleTime,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,rounds,elixirLeaked | rodada: crowns,kingTowerHitPoints,princessTowersHitPoints,cards,elixirLeaked | cartas: 16 | deckSelection: quadDeckPick | liga: 1 | eventTag: undefined
 pathOfLegend | Ranked1v1_NewArena -> campos: type,battleTime,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,trophyChange,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,elixirLeaked | cartas: 8 | deckSelection: collection | liga: 7 | eventTag: undefined
-trail | Challenge_AllCards_EventDeck_NoSet -> campos: type,battleTime,isLadderTournament,eventTag,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,trophyChange,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,elixirLeaked | cartas: 8 | deckSelection: eventDeck | liga: 1 | eventTag: #2PRCRPQL
-friendly | Friendly -> campos: type,battleTime,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,elixirLeaked | cartas: 8 | deckSelection: collection | liga: 1 | eventTag: undefined
 trail | Ladder -> campos: type,battleTime,isLadderTournament,eventTag,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,trophyChange,crowns,kingTowerHitPoints,princessTowersHitPoints,cards,supportCards,globalRank,elixirLeaked | cartas: 8 | deckSelection: collection | liga: 1 | eventTag: #80PQYC0U
-clanMate | Friendly -> campos: type,battleTime,isLadderTournament,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,elixirLeaked | cartas: 8 | deckSelection: collection | liga: 1 | eventTag: undefined
+trail | Challenge_AllCards_EventDeck_NoSet -> campos: type,battleTime,isLadderTournament,eventTag,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,startingTrophies,trophyChange,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,elixirLeaked | cartas: 8 | deckSelection: eventDeck | liga: 1 | eventTag: #2PRCRPQL
+boatBattle | ClanWar_BoatBattle -> campos: type,battleTime,isLadderTournament,boatBattleSide,boatBattleWon,newTowersDestroyed,prevTowersDestroyed,remainingTowers,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,elixirLeaked | cartas: 12 | deckSelection: collection | liga: 1 | eventTag: undefined
+trail | Showdown_Friendly -> campos: type,battleTime,isLadderTournament,eventTag,arena,gameMode,deckSelection,team,opponent,isHostedMatch,leagueNumber | lado: tag,name,crowns,kingTowerHitPoints,princessTowersHitPoints,clan,cards,supportCards,globalRank,elixirLeaked | cartas: 8 | deckSelection: collection | liga: 1 | eventTag: #80PQL0VJ
 
 == evolutionLevel por posição da carta no deck
-1: {"0":15770,"1":42466}
-2: {"0":18239,"1":14700,"2":25297}
-3: {"0":1177,"1":55286,"2":1773}
-4: {"0":58236}
-5: {"0":58236}
-6: {"0":58236}
-7: {"0":58236}
-8: {"0":58236}
+1: {"0":43191,"1":164983}
+2: {"0":68205,"1":37766,"2":102203}
+3: {"0":5718,"1":192174,"2":10282}
+4: {"0":208174}
+5: {"0":208174}
+6: {"0":208174}
+7: {"0":208174}
+8: {"0":208174}
 
 dados.js atualizado.
-Tempo: 205 s
+Tempo: 645 s
