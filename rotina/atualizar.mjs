@@ -12,7 +12,7 @@ const API = process.env.API_CLASH || 'https://proxy.royaleapi.dev/v1';
 const JOGADORES = +(process.env.JOGADORES || 1000), RITMO = +(process.env.RITMO || 200), DIAS = 7, DIA = 864e5;
 const LIGADA = process.env.LIGADA === 'sim';
 // Mínimos para um deck entrar na lista e para a lista nova substituir a anterior.
-const REGRA = { ranked: { partidas: 80, jogadores: 5, max: 60, lista: 30 }, crown: { partidas: 50, jogadores: 5, max: 40, lista: 20 }, guerra: { partidas: 40, jogadores: 5, max: 50, lista: 20 } };
+const REGRA = { ranked: { partidas: 80, jogadores: 8, max: 60, lista: 30 }, crown: { partidas: 50, jogadores: 5, max: 40, lista: 20 }, guerra: { partidas: 40, jogadores: 5, max: 50, lista: 20 } };
 const PESO = 600; // quantas partidas "médias" cada deck recebe antes de comparar; segura decks com pouca amostra
 
 const arq = f => path.join(RAIZ, f), rel = [], diz = t => { rel.push(t); console.log(t); };
@@ -47,7 +47,8 @@ async function api(rota) {
 const modos = new Map(), formas = Array.from({ length: 8 }, () => ({})), exemplos = new Map();
 export const classe = b => {
   const t = `${b.type || ''} ${b.gameMode?.name || ''} ${b.eventTag || ''}`;
-  if (/crown.?series/i.test(t)) return 'crown';
+  // Na API, o duelo competitivo de 4 decks (Crown Series) aparece como competitiveDuel | Competitive_Multideck.
+  if (/crown.?series/i.test(t) || /^competitiveDuel$/i.test(b.type || '')) return 'crown';
   if (/^pathOfLegend$/i.test(b.type || '')) return 'ranked';
   if (/^riverRaceDuel/i.test(b.type || '') || (/^riverRacePvP$/i.test(b.type || '') && /CW_Battle/i.test(b.gameMode?.name || ''))) return 'guerra';
   return null;
@@ -64,7 +65,7 @@ export function ler(b) {
   const rotulo = `${b.type || '?'} | ${b.gameMode?.name || '?'}`, m = modos.get(rotulo) || { n: 0, rodadas: 0, classe: classe(b) || '-' };
   const A = b.team?.[0], B = b.opponent?.[0], rs = A?.rounds?.length ? A.rounds : null;
   m.n++; if (rs) m.rodadas++; modos.set(rotulo, m);
-  if (!exemplos.has(rotulo)) exemplos.set(rotulo, `campos: ${Object.keys(b).join(',')} | lado: ${Object.keys(A || {}).join(',')}${rs ? ` | rodada: ${Object.keys(rs[0]).join(',')}` : ''} | cartas: ${A?.cards?.length} | deckSelection: ${b.deckSelection} | liga: ${b.leagueNumber}`);
+  if (!exemplos.has(rotulo)) exemplos.set(rotulo, `campos: ${Object.keys(b).join(',')} | lado: ${Object.keys(A || {}).join(',')}${rs ? ` | rodada: ${Object.keys(rs[0]).join(',')}` : ''} | cartas: ${A?.cards?.length} | deckSelection: ${b.deckSelection} | liga: ${b.leagueNumber} | eventTag: ${b.eventTag}`);
   const c = classe(b); if (!c || b.team?.length !== 1 || b.opponent?.length !== 1) return [];
   const t = Date.parse(String(b.battleTime).replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)(\.\d+)?Z?$/, '$1-$2-$3T$4:$5:$6Z')); if (!t) return [];
   const inverte = A.tag > B.tag, [P, Q] = inverte ? [B, A] : [A, B], out = [];
@@ -101,7 +102,7 @@ async function coletar() {
 }
 
 /* ---------- decks ---------- */
-const nomeEn = k => k.split('_').map(w => (w === 'pekka' ? 'PEKKA' : w[0].toUpperCase() + w.slice(1))).join(' ').replace('X-bow', 'X-Bow');
+const nomeEn = k => k === 'the_log' ? 'Log' : k.split('_').map(w => (w === 'pekka' ? 'PEKKA' : w[0].toUpperCase() + w.slice(1))).join(' ').replace('X-bow', 'X-Bow');
 const APELIDO = [[/Mortar/, 'mortar'], [/E-Giant/, 'electro_giant'], [/PEKKA/, 'pekka'], [/Royal Hogs/, 'royal_hogs'], [/Recruits/, 'royal_recruits'], [/Hog (EQ|Cycle)/, 'hog_rider'], [/EQ/, 'earthquake'], [/Ram Rider/, 'ram_rider'], [/E-Barbs/, 'elite_barbarians'], [/Lumberloon/, 'lumberjack'], [/(Lumber|Lava)loon|Balloon/, 'balloon'], [/Lava/, 'lava_hound'], [/yard/, 'graveyard'], [/Drill/, 'goblin_drill'], [/Bush/, 'suspicious_bush'], [/Log Bait/, 'goblin_barrel'], [/X-Bow/, 'x-bow'], [/Elixir Golem/, 'elixir_golem'], [/^(?!Elixir).*Golem/, 'golem'], [/Mega Knight/, 'mega_knight'], [/Giant Skeleton/, 'giant_skeleton'], [/Goblin Giant/, 'goblin_giant'], [/^(Hero )?Giant (?!Skeleton)/, 'giant'], [/Minion Giant/, 'minion_giant'], [/Royal Giant/, 'royal_giant'], [/Three Musk/, 'three_musketeers'], [/Sparky/, 'sparky'], [/Clone/, 'clone'], [/Freeze/, 'freeze'], [/Night Witch/, 'night_witch'], [/Evo Witch/, 'witch'], [/(?<!Night |Evo |Mother )Witch/, 'witch'], [/Miner/, 'miner'], [/Wall Breakers/, 'wall_breakers'], [/Archer Queen/, 'archer_queen'], [/Goblinstein/, 'goblinstein'], [/Barbarian King/, 'barbarian_king'], [/Golden Knight/, 'golden_knight'], [/Skeleton Barrel/, 'skeleton_barrel'], [/Healer/, 'battle_healer']];
 const REGRAS = [['lava_hound,balloon', 'Lavaloon'], ['lava_hound', 'Lava Hound'], ['lumberjack,balloon', 'Lumberloon'], ['golem', 'Golem Beatdown'], ['elixir_golem', 'Elixir Golem'], ['electro_giant', 'E-Giant Beatdown'], ['minion_giant', 'Minion Giant'], ['goblin_giant', 'Goblin Giant Beatdown'], ['x-bow', 'X-Bow Siege'], ['mortar,skeleton_barrel', 'Mortar Bait'], ['mortar,goblin_barrel', 'Mortar Bait'], ['mortar', 'Mortar Siege'], ['three_musketeers', 'Three Musketeers'], ['goblin_barrel', 'Log Bait'], ['suspicious_bush', 'Bush Bait'], ['graveyard', 'Graveyard Control'], ['royal_recruits', 'Recruits'], ['giant', 'Giant Beatdown'], ['giant_skeleton', 'Giant Skeleton Bridge Spam'], ['pekka', 'PEKKA Bridge Spam'], ['mega_knight', 'Mega Knight'], ['royal_giant', 'Royal Giant'], ['royal_hogs', 'Royal Hogs'], ['ram_rider', 'Ram Rider Bridge Spam'], ['battle_ram', 'Battle Ram Bridge Spam'], ['hog_rider', 'Hog Cycle'], ['balloon', 'Balloon Cycle'], ['goblin_drill', 'Goblin Drill Cycle'], ['sparky', 'Sparky'], ['skeleton_barrel', 'Skeleton Barrel Bait'], ['wall_breakers', 'Wall Breakers Cycle'], ['miner', 'Miner Control']];
 // Cartas que, no fim do nome, fariam a página classificar o deck no estilo errado.
@@ -176,7 +177,7 @@ async function principal() {
   const F = velho.FONTES || { ranked: { de: 'DeckRoyale', ate: velho.ATUALIZADO, partidas: velho.BATALHAS.ranked, peso: 8000 }, crown: { de: 'DeckRoyale', ate: velho.ATUALIZADO, partidas: velho.BATALHAS.crown, peso: 4000 }, guerra: { de: 'DeckRoyale', ate: velho.ATUALIZADO, partidas: '', peso: 1500 } };
   const L = { ranked: velho.RANKED, crown: velho.CROWN, guerra: velho.GUERRA };
   for (const m of ['ranked', 'crown', 'guerra']) {
-    const s = somar(partidas, m), ok = s.decks.length >= REGRA[m].lista && s.decks.every(d => d.wr > 25 && d.wr < 80 && d.id.split(',').every(c => base(c) in info));
+    const s = somar(partidas, m), ok = s.decks.length >= REGRA[m].lista && s.decks.every(d => d.id.split(',').every(c => base(c) in info));
     diz(''); diz(`== ${m}: ${s.jogos} jogos, ${s.distintos} decks diferentes, ${s.bons} com amostra mínima (${REGRA[m].partidas} partidas e ${REGRA[m].jogadores} jogadores). ${ok ? 'Lista nova pronta' : `Mantém a lista de ${F[m].ate}`}`);
     usados.clear();
     const ls = s.decks.map(d => ({ ...d, nome: nomear(d.id, nomes, usados, info) }));
