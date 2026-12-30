@@ -72,6 +72,8 @@ details ul{margin:4px 0 0;padding-left:18px}details li{margin-bottom:4px}
 .rk .cards{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-width:620px}.rk .c .l,.rk .c .x,.rk .c b{display:none}.rk .c.miss i{filter:none}
 .rk .meu{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:14px;margin-top:5px}.rk .meu a{color:inherit;font-weight:700;padding-block:4px}
 .rk .vs{font-size:14px;margin-top:7px}.rk .bal{height:8px;border-radius:4px;background:var(--elixir);margin-block:4px;overflow:hidden}.rk .bal i{display:block;height:100%;background:var(--btn);border-right:2px solid var(--panel)}
+.tb{background:var(--panel);border-radius:14px;padding:14px 16px}.tb h3{font-size:19px;margin-bottom:6px}.tb table{width:100%;border-collapse:collapse;font-size:15px}.tb th{font-size:13px;color:var(--mute);text-align:right;font-weight:600;padding:4px 0 4px 10px}.tb td{border-top:1px solid var(--line);padding:7px 0 7px 10px;text-align:right;font-variant-numeric:tabular-nums}.tb :is(th,td):first-child{text-align:left;padding-left:0;overflow-wrap:anywhere}
+.rk.my>li{grid-template-columns:minmax(150px,.7fr) minmax(0,1.6fr) minmax(0,1.6fr)}.rk .big{font-size:18px}
 .rk .lg{display:flex;justify-content:space-between;gap:12px}.rk .lg span+span{text-align:right}
 .more{display:flex;justify-content:center;margin-top:18px}
 .empty{background:var(--panel);border-radius:16px;padding:24px}
@@ -87,7 +89,7 @@ footer{background:var(--top);color:#d3e0ff;padding-block:28px;font-size:15px}foo
 .tag .b.main{background:#fff;border-color:#fff;color:#10204a}
 .tag .bad{color:#ffc9a8;font-weight:600}
 #say{position:fixed;left:50%;bottom:18px;translate:-50% 0;background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}#say.on{opacity:1}
-@media(max-width:760px){.first .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.duo,footer .two{grid-template-columns:minmax(0,1fr)}nav button{padding-inline:13px;font-size:17px}.rk>li{grid-template-columns:minmax(0,1fr);padding:12px}.rk .who{grid-template-columns:32px minmax(0,1fr);gap:8px}.up li{grid-template-columns:64px minmax(0,1fr)}.up li>:last-child{grid-column:2}}
+@media(max-width:760px){.first .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.duo,footer .two{grid-template-columns:minmax(0,1fr)}nav button{padding-inline:13px;font-size:17px}.rk>li,.rk.my>li{grid-template-columns:minmax(0,1fr);padding:12px}.rk .who{grid-template-columns:32px minmax(0,1fr);gap:8px}.up li{grid-template-columns:64px minmax(0,1fr)}.up li>:last-child{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -99,6 +101,7 @@ footer{background:var(--top);color:#d3e0ff;padding-block:28px;font-size:15px}foo
     <button role="tab" id="t-duelo" data-t="duelo">Duelo, 4 decks</button>
     <button role="tab" id="t-upgrades" data-t="upgrades">O que melhorar</button>
     <button role="tab" id="t-cartas" data-t="cartas">Minhas cartas</button>
+    <button role="tab" id="t-partidas" data-t="partidas">Minhas partidas</button>
     <button role="tab" id="t-ranking" data-t="ranking">Ranking</button>
   </nav>
 </div></header>
@@ -232,11 +235,15 @@ cartas(){const ks=Object.keys(BASE).sort((a,b)=>C[a].lv-C[b].lv||plain(a).locale
   <div class="bar"><label>Buscar carta<input type="search" id="cq" placeholder="Nome da carta"></label></div>
   <div class="col">${ks.map(k=>{const m=C[k],t=(f,n)=>BASE[k].max&f?`<button class="b" data-a="has" data-k="${k}" data-f="${f}" aria-pressed="${!!(m.has&f)}" aria-label="${n} de ${plain(k)}">${n}</button>`:'';
     return`<div class="ed" data-s="${(plain(k)+' '+(PT[k]||'')+' '+en(k)).replace(/\u00ad/g,'').toLowerCase()}">${tile(k)}<div class="s"><button class="b" data-a="lv" data-k="${k}" data-d="-1" aria-label="Diminuir nível de ${plain(k)}">−</button><button class="b" data-a="lv" data-k="${k}" data-d="1" aria-label="Aumentar nível de ${plain(k)}">+</button>${t(1,'Evo')}${t(2,'Herói')}</div></div>`}).join('')}</div>`},
+partidas(){app.innerHTML=`<div class="intro"><div><h2>Minhas partidas</h2><p>Suas partidas recentes, os dois decks de cada uma e quem tinha vantagem. O jogo só informa as últimas; as que você já viu aqui ficam guardadas neste navegador.</p></div></div>
+  <div class="bar"><label>Modo<select id="pmodo">${[['','Todos'],...Object.entries(MODO)].map(m=>`<option value="${m[0]}" ${MP.modo===m[0]?'selected':''}>${m[1]}</option>`).join('')}</select></label><button class="b main" data-a="mpatual" id="mpb">Atualizar</button><p id="mps" role="status" style="flex:1 1 200px;align-self:center"></p>${langBtn()}</div><div id="mp"></div>`;
+  const t=minhaTag();if(MP.tag!==t){MP.tag=t;MP.em=0;MP.n=20;MP.erro='';MP.jogos=mpGuardadas(t)}mpDraw();if(SERV&&t&&Date.now()-MP.em>12e4)mpLer()},
 ranking(){app.innerHTML=`<div class="intro"><div><h2>Melhores do mundo em Ranked</h2><p>Os 100 primeiros agora, com a última partida de Ranked de cada um, os dois decks e quem tinha vantagem.</p></div></div>
   <div class="bar"><button class="b main" data-a="rkatual" id="rkb">Atualizar</button><p id="rks" role="status" style="flex:1 1 200px;align-self:center"></p>${langBtn()}</div><div id="rk"></div>`;rkDraw();if(SERV&&Date.now()-RK.em>12e4)rkLer()}
 };
 const $=i=>document.getElementById(i),ERRO={tag:'Essa tag não parece válida. Ela fica no seu perfil do jogo, embaixo do nome, e só usa os caracteres 0289PYLQGRJCUV.','nao-achei':'Não encontrei nenhum jogador com essa tag. Confira se digitou certo.',limite:'Muitas consultas seguidas. Espere um minuto e tente de novo.',manutencao:'O jogo está em manutenção. Tente mais tarde.',chave:'A Supercell recusou a chave. Confira se ela ainda existe e se foi colada inteira na Cloudflare.','sem-chave':'O servidor está sem a chave. Crie o secret CHAVE_CLASH na Cloudflare.','chave-incompleta':'A chave guardada na Cloudflare está incompleta. Cole o token inteiro de novo.',site:'O servidor não aceita pedidos deste endereço.',jogo:'O jogo não respondeu agora. Tente de novo daqui a pouco.',rede:'Não consegui falar com o servidor. Confira a internet e tente de novo.'};
 /* ---------- ranking ao vivo ---------- */
+const limpa=t=>t.toUpperCase().replace(/[#\s]/g,'').replace(/O/g,'0');
 const RK={lista:[],jogos:{},n:20,em:0,lendo:0,erro:''},html=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const NOMES=new Map([...crown,...Object.values(RL).flat()].map(d=>[[...d.keys].sort().join(),d.name]));
 const ha=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'agora há pouco':m<60?`há ${m} min`:m<1440?`há ${Math.floor(m/60)} h`:m<2880?'há 1 dia':`há ${Math.floor(m/1440)} dias`};
@@ -268,6 +275,34 @@ const rkPede=async q=>{let r,j;try{r=await fetch(SERV+'/?'+q,{signal:AbortSignal
 /* lê as partidas de quem aparece na tela, de 10 em 10 */
 const rkPartidas=async velhos=>{const ts=RK.lista.slice(0,RK.n).map(p=>p.tag).filter(t=>velhos||!RK.jogos[t]&&RK.jogos[t]!==null),bl=[];for(let i=0;i<ts.length;i+=10)bl.push(ts.slice(i,i+10));
   for(const b of bl){let j={};try{j=(await rkPede('partidas='+b.join(','))).partidas||{}}catch{}for(const t of b)if(t in j)RK.jogos[t]=rkJogo(j[t]);else RK.jogos[t]||=0;if(S.tab==='ranking')rkDraw()}};
+/* ---------- minhas partidas ---------- */
+const MODO={ranked:'Ranked',duelo:'Duelo (Crown Series)',trofeus:'Troféus',guerra:'Guerra de clãs',outras:'Outras'},MP={tag:'',jogos:[],modo:'',n:20,em:0,lendo:0,erro:''};
+const minhaTag=()=>conta?.tag||limpa(TAG0),LP=t=>'cr-decks-partidas-'+t;
+const mpId=j=>j.em+'-'+(j.rodada||0);
+/* cru = como veio do servidor; é o que fica guardado */
+const mpJogo=x=>{if(!x||!MODO[x.modo]||!(+x.em>0))return null;const j=rkJogo(x);return j&&{...j,modo:x.modo,rodada:+x.rodada||0,cru:x}};
+const mpGuardadas=t=>{try{const l=JSON.parse(localStorage.getItem(LP(t)));return Array.isArray(l)?l.map(mpJogo).filter(Boolean):[]}catch{return[]}};
+/* chance esperada só pelos decks, em %; null = sem estimativa */
+const mpChance=j=>{const c=j.r&&confronto(j.e,j.r.e);return!c||c.poucos?null:c.igual?50:c.p};
+const mpConta=js=>{const v=js.filter(j=>j.a>j.b).length,q=js.map(j=>[j,mpChance(j)]).filter(x=>x[1]!=null);return{n:js.length,v,wr:100*v/js.length,nq:q.length,wq:q.length?100*q.filter(([j])=>j.a>j.b).length/q.length:0,esp:q.length?q.reduce((s,x)=>s+x[1],0)/q.length:null}};
+const mpGrupo=(js,chave,nome)=>{const m=new Map();for(const j of js){const k=chave(j);if(!m.has(k))m.set(k,[]);m.get(k).push(j)}return[...m.values()].map(l=>({nome:nome(l[0]),...mpConta(l)})).sort((a,b)=>b.n-a.n||b.wr-a.wr)};
+const mpTab=(t,col,l)=>`<section class="tb"><h3>${t}</h3><table><thead><tr><th>${col}</th><th>Partidas</th><th>Vitórias</th>${CF?'<th>Esperado</th>':''}</tr></thead><tbody>${l.slice(0,8).map(x=>`<tr><td>${x.nome}</td><td>${x.n}</td><td><b>${Math.round(x.wr)}%</b></td>${CF?`<td>${x.esp==null?'–':Math.round(x.esp)+'%'}</td>`:''}</tr>`).join('')}</tbody></table></section>`;
+/* só diz que está acima ou abaixo quando a diferença passa do que a sorte explica nessa quantidade de partidas */
+const mpResumo=js=>{const c=mpConta(js),d=c.esp==null?0:c.wq-c.esp;
+  const fala=!CF||c.esp==null?'':c.nq<10?`Pelos decks, o esperado era ${Math.round(c.esp)}%. Ainda são poucas partidas para tirar conclusão.`:`Pelos decks, o esperado era ${Math.round(c.esp)}%${c.nq<c.n?` (em ${c.nq} partidas com estimativa, das quais você venceu ${Math.round(c.wq)}%)`:''}. ${Math.abs(d)<Math.max(5,100/Math.sqrt(c.nq))?'Seu resultado está dentro do esperado para essa quantidade de partidas.':d>0?'Você está vencendo mais do que os decks indicam.':'Você está vencendo menos do que os decks indicam.'}`;
+  return`<div class="sum"><div><h3>${c.v} ${c.v===1?'vitória':'vitórias'} em ${c.n} ${c.n===1?'partida':'partidas'}</h3><p>${fala}</p></div><div class="nota">${Math.round(c.wr)}%<small>de vitórias</small></div></div>
+  <div class="duo" style="margin-bottom:16px">${mpTab('Seus decks','Deck',mpGrupo(js,j=>j.cards.map(x=>x.k).sort().join(),j=>j.nome||'Outro deck'))}${mpTab('Contra cada estilo','Estilo do adversário',mpGrupo(js.filter(j=>j.r),j=>j.r.e,j=>j.r.e<0||!CF?'Outros':CF.estilos[j.r.e][1]))}</div>`};
+const mpLinha=j=>{const v=j.a-j.b;return`<li><div><span class="big ${v>0?'ready':v<0?'lack':''}">${v>0?'Vitória':v<0?'Derrota':'Empate'} ${j.a} a ${j.b}</span>${j.pts?` <span>(${j.pts>0?'+':'−'}${Math.abs(j.pts)})</span>`:''}<small>${j.rival?`contra ${html(j.rival)}, `:''}${ha(j.em)}</small><small>${MODO[j.modo]}${j.rodada?`, rodada ${j.rodada}`:''}</small></div>
+  <div class="dk"><p class="cap">Seu deck${j.nome?`: <b>${j.nome}</b>`:''}</p>${rkCartas(j)}</div>${j.r?`<div class="dk"><p class="cap">Adversário${j.r.nome?`: <b>${j.r.nome}</b>`:''}</p>${rkCartas(j.r)}${rkVs(j,'você')}</div>`:''}</li>`};
+const mpDraw=()=>{const e=document.getElementById('mp');if(!e)return;const b=document.getElementById('mpb'),foco=document.activeElement?.dataset?.a==='mpmais',js=MP.jogos.filter(j=>!MP.modo||j.modo===MP.modo);b.disabled=!!MP.lendo||!SERV||!MP.tag;
+  document.getElementById('mps').textContent=!SERV?'Esta aba precisa do servidor, que ainda não foi ligado neste site.':!MP.tag?'Digite a sua tag no rodapé para ver as suas partidas.':MP.lendo?`Lendo as partidas de #${MP.tag}…`:MP.erro?MP.erro:MP.em?`Partidas de #${MP.tag}, lidas às ${new Date(MP.em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}.`:'';
+  e.innerHTML=js.length?`${mpResumo(js)}<ol class="rk my">${js.slice(0,MP.n).map(mpLinha).join('')}</ol>${js.length>MP.n?`<div class="more"><button class="b" data-a="mpmais">Mostrar mais ${Math.min(20,js.length-MP.n)}</button></div>`:''}`:MP.em&&!MP.lendo&&!MP.erro?`<div class="empty"><h3>Nenhuma partida ${MP.modo?'deste modo ':''}por aqui</h3><p>Entram partidas um contra um com o seu próprio deck. Eventos, 2 contra 2 e sorteio de cartas ficam de fora.</p></div>`:'';if(foco)e.querySelector('[data-a=mpmais]')?.focus({preventScroll:true})};
+async function mpLer(){const t=MP.tag;if(MP.lendo===t||!t)return;MP.lendo=t;MP.erro='';mpDraw();let erro='';
+  try{const j=await rkPede('minhas='+t);if(!Array.isArray(j.minhas))throw'jogo';if(MP.tag!==t)return;
+    const m=new Map([...MP.jogos,...j.minhas.map(mpJogo).filter(Boolean)].map(x=>[mpId(x),x]));MP.jogos=[...m.values()].sort((a,b)=>b.em-a.em||b.rodada-a.rodada).slice(0,300);MP.em=Date.now();
+    try{localStorage.setItem(LP(t),JSON.stringify(MP.jogos.map(x=>x.cru)))}catch{}}
+  catch(e){erro=e==='tag'?'O servidor na Cloudflare ainda é o antigo. Troque o código dele pelo novo para ligar esta aba.':ERRO[e]||ERRO.jogo}
+  if(MP.tag!==t)return;MP.erro=erro;MP.lendo=0;mpDraw()}
 async function rkLer(){if(RK.lendo)return;RK.lendo=1;RK.erro='';rkDraw();
   try{const j=await rkPede('ranking=1');if(!Array.isArray(j.ranking))throw'jogo';
     RK.lista=j.ranking.filter(p=>/^[0-9A-Z]{3,14}$/.test(p.tag)).map(p=>({pos:+p.pos||0,tag:p.tag,nome:String(p.nome||'#'+p.tag),cla:String(p.cla||''),pontos:+p.pontos||0}));RK.em=Date.now();if(S.tab==='ranking')rkDraw();await rkPartidas(true)}
@@ -279,7 +314,7 @@ const cabec=()=>{const ready=R.filter(d=>!lacks(d,16).length).length;
 const draw=()=>{loadCards();cabec();
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.tab));V[S.tab]();save()};
 const edit=(k,o)=>{S.edits[k]={...(S.edits[k]||{}),...o};const b=BASE[k],e=S.edits[k];for(const p in e)if(e[p]===b[p])delete e[p];if(!Object.keys(e).length)delete S.edits[k];fresh();duel.pins=[]};
-const A={rkatual(){rkLer();return 1},rkmais(){RK.n+=20;rkDraw();rkPartidas();return 1},lang(){S.lang=S.lang==='pt'?'en':'pt'},more(){S.n+=15;V.list();return 1},opt(b){duel.i=+b.dataset.i;duel.custom=null},
+const A={mpatual(){mpLer();return 1},mpmais(){MP.n+=20;mpDraw();return 1},rkatual(){rkLer();return 1},rkmais(){RK.n+=20;rkDraw();rkPartidas();return 1},lang(){S.lang=S.lang==='pt'?'en':'pt'},more(){S.n+=15;V.list();return 1},opt(b){duel.i=+b.dataset.i;duel.custom=null},
   pin(b){const cur=duel.custom||duel.sets[duel.i].set,d=cur[b.dataset.i];if(duel.pins.includes(d))duel.pins=duel.pins.filter(x=>x!==d);else duel.pins=[...duel.pins.filter(x=>cur.includes(x)),d];duel.sets=build(S.cap,S.avoid,duel.pins);duel.custom=null;const same=duel.sets.findIndex(s=>s.set.every(x=>cur.includes(x)));if(same<0)duel.custom=cur;else duel.i=same},
   unpin(){duel.pins=[];fresh()},swap(b){const cur=[...(duel.custom||duel.sets[duel.i].set)],o=cur[b.dataset.i];cur[b.dataset.i]=D[b.dataset.d];duel.pins=duel.pins.filter(x=>x!==o);duel.custom=cur;say('Deck trocado')},
   unavoid(b){S.avoid=S.avoid.filter(k=>k!==b.dataset.k);fresh()},
@@ -288,16 +323,16 @@ const A={rkatual(){rkLer();return 1},rkmais(){RK.n+=20;rkDraw();rkPartidas();ret
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const y=scrollY,q=document.getElementById('cq')?.value,stay=A[b.dataset.a](b);if(!stay){const key=['a','k','d','f','i'].map(x=>b.dataset[x]!=null?`[data-${x}="${b.dataset[x]}"]`:'').join('');draw();scrollTo(0,y);if(q){const i=document.getElementById('cq');i.value=q;filt(q)}app.querySelector(key)?.focus({preventScroll:true})}});
 const filt=v=>{v=v.toLowerCase().trim();app.querySelectorAll('.ed').forEach(e=>e.hidden=!e.dataset.s.includes(v)),app.querySelectorAll('.ed').forEach(e=>e.style.display=e.hidden?'none':'')};
 app.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){S.q=t.value;S.n=13;V.list();save()}else if(t.id==='cq')filt(t.value)});
-app.addEventListener('change',e=>{const t=e.target;if(t.id==='arch'||t.id==='sort'){S[t.id]=t.value;S.n=13;V.list();save()}else if(t.id==='only'){S.only=t.checked;S.n=13;V.list();save()}else if(t.id==='busca'){const era=S.busca;S.busca=t.value;if(t.value==='pop')S.sort='n';else if(era==='pop'&&S.sort==='n')S.sort='nota';S.n=13;buscar();duel.pins=[];fresh();draw();document.getElementById('busca')?.focus()}else if(t.id==='cap'){S.cap=+t.value;fresh();draw()}else if(t.id==='avoid'&&t.value){S.avoid.push(t.value);duel.pins=duel.pins.filter(d=>!d.keys.has(t.value));fresh();draw()}});
+app.addEventListener('change',e=>{const t=e.target;if(t.id==='pmodo'){MP.modo=t.value;MP.n=20;mpDraw()}else if(t.id==='arch'||t.id==='sort'){S[t.id]=t.value;S.n=13;V.list();save()}else if(t.id==='only'){S.only=t.checked;S.n=13;V.list();save()}else if(t.id==='busca'){const era=S.busca;S.busca=t.value;if(t.value==='pop')S.sort='n';else if(era==='pop'&&S.sort==='n')S.sort='nota';S.n=13;buscar();duel.pins=[];fresh();draw();document.getElementById('busca')?.focus()}else if(t.id==='cap'){S.cap=+t.value;fresh();draw()}else if(t.id==='avoid'&&t.value){S.avoid.push(t.value);duel.pins=duel.pins.filter(d=>!d.keys.has(t.value));fresh();draw()}});
 const go=t=>{if(V[t]&&t!=='list'&&t!=='set'){S.tab=t;draw()}};
 document.querySelector('nav').addEventListener('click',e=>{const t=e.target.dataset.t;if(t){history.replaceState(null,'','#'+t);go(t)}});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
 const fonte=()=>{$('cfn').textContent=CF?`Vantagem de deck: quanto um estilo vence o outro em ${CF.jogos.toLocaleString('pt-BR')} partidas de Ranked, de ${CF.periodo}. Compara estilos, não carta por carta, e não considera a habilidade dos jogadores.`:'';const p=[['ranked',TOPO||POP?'Ranked, busca ampla':'Ranked'],['topo','Ranked, top 1000'],['pop','Ranked, mais populares'],['crown','Crown Series'],['guerra','Guerra de clãs']].filter(([k])=>FT[k]&&(k!=='topo'||TOPO)&&(k!=='pop'||POP)).map(([k,n])=>{const f=FT[k];return`<li>${n}: ${f.de==='API'?`API oficial do jogo, partidas de ${f.quem||'jogadores do topo mundial'}`:'<a href="https://deckroyale.gg/best-decks">DeckRoyale</a>'}, ${f.periodo?'de '+f.periodo:'7 dias até '+f.ate}${f.partidas?` (${f.partidas} de partidas)`.replace(/(\d|mil) de partidas/,'$1 partidas'):''}${k==='guerra'&&velha?'. Fora do duelo por enquanto, por ser antiga':''}.</li>`}).join('');
   document.getElementById('src').innerHTML=`<p>Decks:</p><ul>${p}</ul>`;document.getElementById('srcn').textContent=conta?`Níveis das cartas: API oficial do jogo, lidos em ${lido()}.`:`Níveis das cartas: retrato de ${lido()}.`};fonte();
-const h=location.hash.slice(1);if(['ranked','duelo','upgrades','cartas','ranking'].includes(h))S.tab=h;draw();
+const h=location.hash.slice(1);if(['ranked','duelo','upgrades','cartas','partidas','ranking'].includes(h))S.tab=h;draw();
 /* ---------- níveis pela tag ---------- */
 const aviso=(t,ruim)=>{const e=$('stag');e.textContent=t;e.className=ruim?'bad':''},hora=()=>new Date(conta.em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
-const limpa=t=>t.toUpperCase().replace(/[#\s]/g,'').replace(/O/g,'0');let vez=0;
+let vez=0;
 const redesenha=()=>{const a=document.activeElement?.id,cq=$('cq')?.value,y=scrollY;fresh();duel.pins=[];versao();draw();fonte();if(cq&&$('cq')){$('cq').value=cq;filt(cq)}if(a==='q'||a==='cq'){const i=$(a);i?.focus({preventScroll:true});i?.setSelectionRange(i.value.length,i.value.length)}scrollTo(0,y)};
 async function puxar(txt,auto){const tag=limpa(txt);if(!/^[0289PYLQGRJCUV]{3,14}$/.test(tag))return aviso(ERRO.tag,1);const eu=++vez;
   aviso('Buscando os níveis de #'+tag+'…');$('btag').disabled=!auto;let erro='rede',ip='';
