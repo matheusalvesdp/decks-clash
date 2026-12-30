@@ -1,72 +1,73 @@
-// Retrato de 20/12/2026. Fonte dos decks e da coleção: deckroyale.gg. Gerado por ferramentas/montar-dados.js
-// carta: nome,id-26000000,raridade(k=campeão),nível,desbloqueado(1=evolução 2=herói 3=ambos),existe(idem),elixir,cópias
-const ATUALIZADO = "20/12/2026";
+// Gerado por rotina/atualizar.mjs em 29/12/2026. Não edite à mão.
+// carta: nome,id-26000000,raridade(k=campeão),nível(0=não tem),desbloqueado(1=evolução 2=herói 3=ambos),existe(idem),elixir,cópias
+const ATUALIZADO = "29/12/2026";
 const JOGADOR = "Alves Hq";
-const BATALHAS = {"ranked":"26,5 milhões","crown":"6,3 milhões"};
-const AVISOS = {"archer_queen_ev":{"texto":"Cuidado: segundo o RoyaleTools, foi enfraquecida em 16/12, e parte das partidas contadas é anterior.","ate":"2026-12-23"},"barbarian_king":{"texto":"Atenção: segundo o RoyaleTools, foi modificado em 16/12 (mais dano por golpe, mas habilidade mais fraca contra torres), e parte das partidas contadas é anterior.","ate":"2026-12-23"}};
-const CARTAS = `archer_queen,72,k,16,0,1,5,0 archers,1,c,16,1,1,3,0 arrows,2000001,c,16,0,0,3,0 baby_dragon,15,e,16,1,1,4,0 balloon,6,e,15,0,2,5,189 bandit,46,l,16,0,0,3,0 barbarian_barrel,2000015,e,16,2,2,2,0 barbarian_hut,1000005,r,15,0,0,6,3173 barbarians,8,c,16,1,1,5,0 bats,49,c,16,1,1,2,0 battle_healer,68,r,15,0,0,4,1583 battle_ram,36,r,16,1,1,4,0 berserker,102,c,15,2,2,2,12442 bomb_tower,1000004,r,15,0,0,4,1741 bomber,13,c,16,0,1,2,0 boss_bandit,103,k,14,0,0,6,12 bowler,34,e,16,2,2,5,0 cannon,1000000,c,16,0,1,3,0 cannon_cart,54,e,16,0,0,5,0 clone,2000013,e,14,0,0,3,322 dark_prince,27,e,16,0,2,4,0 dart_goblin,40,r,16,0,1,3,0 earthquake,2000014,r,16,0,0,3,0 electro_dragon,63,e,16,1,1,5,0 electro_giant,85,e,15,1,1,7,233 electro_spirit,84,c,16,0,0,1,0 electro_wizard,42,l,16,2,2,4,0 elite_barbarians,43,c,16,1,1,6,0 elixir_collector,1000007,r,16,0,0,6,0 elixir_golem,67,r,15,0,0,3,1635 executioner,45,e,15,0,1,5,186 fire_spirit,31,c,15,0,0,1,17223 fireball,2000000,r,16,0,0,4,0 firecracker,64,c,16,1,1,3,0 fisherman,61,l,16,0,0,3,0 flying_machine,57,r,15,0,0,4,1460 freeze,2000005,e,14,0,0,4,344 furnace,1000010,r,16,1,1,4,0 giant,3,r,15,0,3,5,1772 giant_skeleton,20,e,16,0,0,6,0 giant_snowball,2000017,c,16,0,1,2,0 goblin_barrel,2000004,e,16,1,1,3,0 goblin_cage,1000012,r,16,1,1,4,0 goblin_curse,2000024,e,14,0,0,2,312 goblin_demolisher,95,r,16,0,0,4,0 goblin_drill,1000013,e,16,1,1,4,0 goblin_gang,41,c,16,0,0,3,0 goblin_giant,60,e,14,0,1,6,331 goblin_hut,1000001,r,16,0,0,4,0 goblin_machine,96,l,13,0,0,5,48 goblins,2,c,16,0,2,2,0 goblinstein,99,k,14,0,0,5,11 golden_knight,74,k,16,0,0,4,0 golem,9,e,16,0,0,8,0 graveyard,2000010,l,16,0,0,5,0 guards,25,e,16,0,0,3,0 heal_spirit,2000016,r,16,0,0,1,0 hog_rider,21,r,16,0,0,4,0 hunter,44,e,16,1,1,4,0 ice_golem,38,r,16,2,2,2,0 ice_spirit,30,c,16,0,1,1,0 ice_wizard,23,l,16,2,2,3,0 inferno_dragon,37,l,14,0,1,4,48 inferno_tower,1000003,r,16,0,0,5,0 knight,0,c,16,3,3,3,0 lava_hound,29,l,15,0,0,7,26 lightning,2000007,e,16,0,0,6,0 little_prince,93,k,16,0,0,3,0 lumberjack,35,l,16,1,1,4,0 magic_archer,62,l,16,2,2,4,0 mega_knight,55,l,16,1,1,7,0 mega_minion,39,r,16,2,2,3,0 mighty_miner,65,k,15,0,0,4,20 miner,32,l,15,0,0,3,21 mini_pekka,18,r,16,2,2,4,0 minion_giant,107,r,16,0,0,4,0 minion_horde,22,c,15,0,1,5,11837 minions,5,c,16,0,0,3,0 mirror,2000006,e,15,1,1,0,183 monk,77,k,16,0,0,5,0 mortar,1000002,c,16,1,1,4,0 mother_witch,83,l,16,0,0,4,0 musketeer,14,r,16,2,3,4,0 night_witch,48,l,16,0,0,4,0 pekka,4,e,16,1,1,7,0 phoenix,87,l,16,0,0,4,0 poison,2000009,e,16,0,0,4,0 prince,16,e,15,0,0,5,196 princess,26,l,16,0,1,3,0 rage,2000002,e,16,0,0,2,0 ram_rider,51,l,16,0,0,5,0 rascals,53,c,16,0,0,5,0 rocket,2000003,r,15,0,0,6,1414 ronin,106,l,14,0,0,5,26 royal_delivery,2000018,c,16,0,0,3,0 royal_ghost,50,l,16,1,1,3,0 royal_giant,24,c,16,1,1,6,0 royal_hogs,59,r,16,1,1,5,0 royal_recruits,47,c,16,1,1,7,0 rune_giant,101,e,15,0,0,4,100 skeleton_army,12,e,16,1,1,3,0 skeleton_barrel,56,c,16,1,1,3,0 skeleton_dragons,80,c,16,0,0,4,0 skeleton_king,69,k,14,0,0,4,11 skeletons,10,c,16,1,1,1,0 sparky,33,l,14,0,0,6,34 spear_goblins,19,c,16,0,0,2,0 spirit_empress,2000025,l,15,0,0,6,25 suspicious_bush,97,r,15,0,0,2,1503 tesla,1000006,c,16,1,1,4,0 the_log,2000011,l,16,0,0,2,0 three_musketeers,28,r,16,0,0,9,0 tombstone,1000009,r,16,2,2,3,0 tornado,2000012,e,16,0,0,3,0 valkyrie,11,r,16,1,3,4,0 vines,2000026,e,15,0,0,3,232 void,2000023,e,14,0,0,5,424 wall_breakers,58,e,16,0,1,2,0 witch,7,e,16,1,1,5,0 wizard,17,r,15,0,3,5,1466 x-bow,1000008,e,15,0,0,6,306 zap,2000008,c,16,1,1,2,0 zappies,52,r,15,0,0,4,1677`;
+const NIVEIS = "29/12/2026";
+const FONTES = {"ranked":{"de":"API","ate":"29/12/2026","partidas":"21 mil","peso":600},"crown":{"de":"DeckRoyale","ate":"20/12/2026","partidas":"6,3 milhões","peso":4000},"guerra":{"de":"DeckRoyale","ate":"20/12/2026","partidas":"","peso":1500}};
+const AVISOS = {};
+const CARTAS = `archer_queen,72,k,16,0,1,5,0 archers,1,c,16,1,1,3,0 arrows,2000001,c,16,0,0,3,0 baby_dragon,15,e,16,1,1,4,0 balloon,6,e,15,0,2,5,189 bandit,46,l,16,0,0,3,0 barbarian_barrel,2000015,e,16,2,2,2,0 barbarian_hut,1000005,r,15,0,0,6,3393 barbarian_king,108,k,11,0,0,7,12 barbarians,8,c,16,1,1,5,0 bats,49,c,16,1,1,2,0 battle_healer,68,r,15,0,0,4,1810 battle_ram,36,r,16,1,1,4,0 berserker,102,c,15,2,2,2,15019 bomb_tower,1000004,r,15,0,0,4,2099 bomber,13,c,16,0,1,2,0 boss_bandit,103,k,14,0,0,6,12 bowler,34,e,16,2,2,5,0 cannon,1000000,c,16,0,1,3,0 cannon_cart,54,e,16,0,0,5,0 clone,2000013,e,14,0,0,3,321 dark_prince,27,e,16,0,2,4,0 dart_goblin,40,r,16,0,1,3,0 earthquake,2000014,r,16,0,0,3,0 electro_dragon,63,e,16,1,1,5,0 electro_giant,85,e,15,1,1,7,238 electro_spirit,84,c,16,0,0,1,0 electro_wizard,42,l,16,2,2,4,0 elite_barbarians,43,c,16,1,1,6,0 elixir_collector,1000007,r,16,0,0,6,0 elixir_golem,67,r,15,0,0,3,1670 executioner,45,e,15,0,1,5,186 fire_spirit,31,c,15,0,0,1,17384 fireball,2000000,r,16,0,0,4,0 firecracker,64,c,16,1,1,3,0 fisherman,61,l,16,0,0,3,0 flying_machine,57,r,16,0,0,4,0 freeze,2000005,e,14,0,0,4,344 furnace,1000010,r,16,1,1,4,0 giant,3,r,15,0,3,5,2212 giant_skeleton,20,e,16,0,0,6,0 giant_snowball,2000017,c,16,0,1,2,0 goblin_barrel,2000004,e,16,1,1,3,0 goblin_cage,1000012,r,16,1,1,4,0 goblin_curse,2000024,e,14,0,0,2,311 goblin_demolisher,95,r,16,0,0,4,0 goblin_drill,1000013,e,16,1,1,4,0 goblin_gang,41,c,16,0,0,3,0 goblin_giant,60,e,14,0,1,6,331 goblin_hut,1000001,r,16,0,0,4,0 goblin_machine,96,l,13,0,0,5,50 goblins,2,c,16,0,2,2,0 goblinstein,99,k,14,0,0,5,12 golden_knight,74,k,16,0,0,4,0 golem,9,e,16,0,0,8,0 graveyard,2000010,l,16,0,0,5,0 guards,25,e,16,0,0,3,0 heal_spirit,2000016,r,16,0,0,1,0 hog_rider,21,r,16,0,0,4,0 hunter,44,e,16,1,1,4,0 ice_golem,38,r,16,2,2,2,0 ice_spirit,30,c,16,0,1,1,0 ice_wizard,23,l,16,2,2,3,0 inferno_dragon,37,l,14,0,1,4,48 inferno_tower,1000003,r,16,0,0,5,0 knight,0,c,16,3,3,3,0 lava_hound,29,l,16,0,0,7,0 lightning,2000007,e,16,0,0,6,0 little_prince,93,k,16,0,0,3,0 lumberjack,35,l,16,1,1,4,0 magic_archer,62,l,16,2,2,4,0 mega_knight,55,l,16,1,1,7,0 mega_minion,39,r,16,2,2,3,0 mighty_miner,65,k,15,0,0,4,20 miner,32,l,15,0,0,3,21 mini_pekka,18,r,16,2,2,4,0 minion_giant,107,r,16,0,0,4,0 minion_horde,22,c,15,0,1,5,11975 minions,5,c,16,0,0,3,0 mirror,2000006,e,15,1,1,0,201 monk,77,k,16,0,0,5,0 mortar,1000002,c,16,1,1,4,0 mother_witch,83,l,16,0,0,4,0 musketeer,14,r,16,2,3,4,0 night_witch,48,l,16,0,0,4,0 pekka,4,e,16,1,1,7,0 phoenix,87,l,16,0,0,4,0 poison,2000009,e,16,0,0,4,0 prince,16,e,15,0,0,5,210 princess,26,l,16,0,1,3,0 rage,2000002,e,16,0,0,2,0 ram_rider,51,l,16,0,0,5,0 rascals,53,c,16,0,0,5,0 rocket,2000003,r,15,0,0,6,1414 ronin,106,l,14,0,0,5,26 royal_delivery,2000018,c,16,0,0,3,0 royal_ghost,50,l,16,1,1,3,0 royal_giant,24,c,16,1,1,6,0 royal_hogs,59,r,16,1,1,5,0 royal_recruits,47,c,16,1,1,7,0 rune_giant,101,e,15,0,0,4,160 skeleton_army,12,e,16,1,1,3,0 skeleton_barrel,56,c,16,1,1,3,0 skeleton_dragons,80,c,16,0,0,4,0 skeleton_king,69,k,14,0,0,4,11 skeletons,10,c,16,1,1,1,0 sparky,33,l,14,0,0,6,34 spear_goblins,19,c,16,0,0,2,0 spirit_empress,2000025,l,15,0,0,6,25 suspicious_bush,97,r,15,0,0,2,1577 tesla,1000006,c,16,1,1,4,0 the_log,2000011,l,16,0,0,2,0 three_musketeers,28,r,16,0,0,9,0 tombstone,1000009,r,16,2,2,3,0 tornado,2000012,e,16,0,0,3,0 valkyrie,11,r,16,1,3,4,0 vines,2000026,e,15,0,0,3,240 void,2000023,e,16,0,0,5,0 wall_breakers,58,e,16,0,1,2,0 witch,7,e,16,1,1,5,0 wizard,17,r,15,0,3,5,1466 x-bow,1000008,e,15,0,0,6,361 zap,2000008,c,16,1,1,2,0 zappies,52,r,16,0,0,4,0`;
 
 // Decks: cartas|nome|vitória %|partidas, últimos 7 dias
-const RANKED = `mortar_ev,ice_wizard_hero,skeleton_barrel_ev,cannon_cart,rascals,goblin_gang,fireball,barbarian_barrel|Mortar Bait com Goblin Gang|58.9|190.8K
-lumberjack_ev,bowler_hero,battle_ram_ev,giant_skeleton,mother_witch,zappies,bandit,arrows|Giant Skeleton Bridge Spam|58.9|187.2K
-royal_recruits_ev,barbarian_barrel_hero,goblin_cage_ev,royal_hogs,zappies,flying_machine,electro_spirit,arrows|Royal Hogs Recruits com Electro Spirit|60.7|35.0K
-royal_recruits_ev,barbarian_barrel_hero,goblin_cage_ev,royal_hogs,zappies,flying_machine,fireball,arrows|Royal Hogs Recruits com Fireball|60.3|39.7K
-mortar_ev,goblins_hero,skeleton_barrel_ev,cannon_cart,rascals,minions,fireball,barbarian_barrel|Mortar Bait com Hero Goblins|59.9|41.2K
-royal_recruits_ev,golden_knight,goblin_cage_ev,royal_hogs,zappies,flying_machine,arrows,barbarian_barrel|Royal Hogs Recruits com Golden Knight|60.4|29.8K
-battle_ram_ev,electro_wizard_hero,royal_ghost_ev,pekka,magic_archer,bandit,fireball,zap|PEKKA Bridge Spam|58.7|58.7K
-mortar_ev,ice_wizard_hero,skeleton_barrel_ev,cannon_cart,rascals,minions,fireball,barbarian_barrel|Mortar Bait com Minions|59.3|38.2K
-mortar_ev,berserker_hero,skeleton_barrel_ev,cannon_cart,rascals,minions,fireball,barbarian_barrel|Mortar Bait com Hero Berserker|60.2|24.3K
-lumberjack_ev,electro_wizard_hero,battle_ram_ev,giant_skeleton,furnace,bandit,arrows,heal_spirit|Giant Skeleton Bridge Spam com Furnace|57.6|105.7K
-electro_giant_ev,bowler_hero,baby_dragon_ev,electro_wizard,goblin_hut,lightning,tornado,barbarian_barrel|E-Giant Beatdown com Electro Wizard|59.5|24.3K
-elixir_collector,battle_ram_ev,archer_queen_ev,barbarians,bandit,royal_ghost,arrows,heal_spirit|Archer Queen Bridge Spam com Collector|57.7|68.3K
-inferno_dragon_ev,balloon_hero,baby_dragon_ev,bowler,lumberjack,freeze,tornado,barbarian_barrel|Lumberloon com Evo Inferno Dragon|60.8|16.3K
-baby_dragon_ev,electro_wizard_hero,giant_snowball_ev,pekka,ram_rider,bandit,lightning,barbarian_barrel|PEKKA Ram Rider Bridge Spam|58.5|34.3K
-royal_ghost_ev,goblins_hero,skeleton_barrel_ev,rascals,dart_goblin,suspicious_bush,rocket,the_log|Bush Bait com Rascals|59.2|24.9K
-cannon,royal_hogs_ev,archer_queen_ev,skeletons,fire_spirit,earthquake,royal_delivery,the_log|Royal Hogs EQ 2.9 com Fire Spirit|58.8|28.4K
-baby_dragon_ev,mega_minion_hero,zap_ev,lava_hound,barbarians,flying_machine,tombstone,void|Lava Hound com Barbarians|58.4|33.7K
-inferno_dragon_ev,skeleton_king,skeleton_army_ev,golem,night_witch,miner,goblin_curse,zap|Golem Miner com Skeleton King|57.3|70.9K
-goblin_giant_ev,mini_pekka_hero,zap_ev,sparky,electro_wizard,dark_prince,rage,heal_spirit|Goblin Giant Sparky|60.4|13.6K
-electro_dragon_ev,balloon_hero,inferno_dragon_ev,bowler,lumberjack,freeze,tornado,barbarian_barrel|Lumberloon com Evo E-Dragon|59.9|15.5K
-inferno_dragon_ev,knight_hero,baby_dragon_ev,balloon,bowler,freeze,tornado,barbarian_barrel|Balloon Freeze|59.2|18.2K
-baby_dragon_ev,mega_minion_hero,zap_ev,lava_hound,balloon,barbarians,tombstone,fireball|Lavaloon|59.4|16.7K
-mortar_ev,ice_wizard_hero,skeleton_barrel_ev,cannon_cart,rascals,goblin_gang,fireball,the_log|Mortar Bait com Log|58.4|21.9K
-witch_ev,skeleton_king,skeleton_army_ev,night_witch,elixir_golem,lightning,arrows,goblin_curse|Elixir Golem com Lightning|57.0|47.3K
-x-bow,tesla_ev,archer_queen_ev,knight,skeletons,electro_spirit,fireball,the_log|X-Bow Siege com Archer Queen|56.7|59.2K
-cannon,royal_hogs_ev,archer_queen_ev,skeletons,ice_spirit,earthquake,royal_delivery,the_log|Royal Hogs EQ 2.9|55.7|761.4K
-electro_giant_ev,bowler_hero,baby_dragon_ev,goblin_hut,knight,lightning,tornado,barbarian_barrel|E-Giant Beatdown com Knight|58.4|20.6K
-ram_rider,mega_knight_ev,archer_queen_ev,bandit,royal_ghost,electro_spirit,lightning,giant_snowball|Mega Knight Ram Rider com Lightning|58.1|22.5K
-elite_barbarians_ev,berserker_hero,electro_dragon_ev,golem,elixir_collector,skeleton_dragons,tornado,barbarian_barrel|Golem E-Barbs com Collector|57.7|25.8K
-electro_giant_ev,bowler_hero,baby_dragon_ev,mother_witch,goblin_hut,lightning,tornado,barbarian_barrel|E-Giant Beatdown com Mother Witch|56.6|51.6K
-elite_barbarians_ev,mini_pekka_hero,zap_ev,golem,night_witch,phoenix,bomber,arrows|Golem Night Witch|56.3|63.7K
-baby_dragon_ev,ice_wizard_hero,knight_ev,tombstone,graveyard,poison,tornado,barbarian_barrel|Splashyard|57.5|23.6K
-battle_ram_ev,electro_wizard_hero,royal_ghost_ev,pekka,magic_archer,bandit,poison,zap|PEKKA Bridge Spam com Poison|58.6|15.8K
-minion_horde_ev,goblinstein,mortar_ev,cannon_cart,mother_witch,goblin_gang,fireball,barbarian_barrel|Mortar Goblinstein Siege|57.2|26.0K
-goblin_cage_ev,ice_wizard_hero,knight_ev,baby_dragon,graveyard,poison,tornado,barbarian_barrel|Splashyard com Evo Goblin Cage|59.6|11.1K
-prince,mega_knight_ev,archer_queen_ev,bandit,goblin_gang,wall_breakers,arrows,zap|Mega Knight Wall Breakers com Goblin Gang|55.8|62.4K
-ram_rider,mega_knight_ev,archer_queen_ev,bandit,royal_ghost,electro_spirit,void,rage|Mega Knight Ram Rider com Void|56.0|43.6K
-musketeer_ev,balloon_hero,skeletons_ev,bomb_tower,miner,ice_golem,barbarian_barrel,giant_snowball|Balloon Miner Cycle|55.6|65.2K
-witch_ev,bowler_hero,giant_snowball_ev,giant,zappies,guards,graveyard,arrows|Giant Graveyard|55.5|70.3K
-cannon_ev,ice_wizard_hero,bats_ev,minion_giant,knight,skeletons,lightning,barbarian_barrel|Minion Giant Cycle 3.0|55.5|69.0K
-cannon,royal_hogs_ev,archer_queen_ev,skeletons,electro_spirit,earthquake,royal_delivery,the_log|Royal Hogs EQ 2.9 com Electro Spirit|55.4|72.6K
-pekka,zap_ev,archer_queen_ev,ram_rider,bandit,royal_ghost,void,barbarian_barrel|PEKKA Ram Rider com Archer Queen|57.0|20.4K
-wizard_ev,skeleton_king,skeleton_army_ev,night_witch,elixir_golem,void,arrows,goblin_curse|Elixir Golem com Evo Wizard|58.5|12.1K
-skeleton_army_ev,knight_hero,goblin_barrel_ev,inferno_tower,princess,dart_goblin,ice_spirit,the_log|Log Bait com Evo Skeleton Army|55.1|106.1K
-goblin_hut,royal_hogs_ev,archer_queen_ev,knight,skeletons,electro_spirit,fireball,barbarian_barrel|Royal Hogs 3.1 com Goblin Hut|54.7|398.8K
-pekka_ev,ice_wizard_hero,baby_dragon_ev,balloon,lumberjack,freeze,tornado,barbarian_barrel|Lumberloon com Evo PEKKA|59.0|10.2K
-witch_ev,skeleton_king,skeleton_army_ev,night_witch,elixir_golem,void,arrows,goblin_curse|Elixir Golem com Void|55.3|53.5K
-witch_ev,skeleton_king,skeleton_army_ev,night_witch,elixir_golem,lightning,arrows,rage|Elixir Golem com Lightning e Rage|56.7|19.8K
-elite_barbarians_ev,mini_pekka_hero,witch_ev,golem,elixir_collector,skeleton_dragons,vines,barbarian_barrel|Golem E-Barbs com Evo Witch|57.2|15.9K
-prince,mega_knight_ev,archer_queen_ev,bandit,wall_breakers,bats,arrows,zap|Mega Knight Wall Breakers com Bats|57.1|16.1K
-goblin_cage_ev,ice_wizard_hero,knight_ev,baby_dragon,skeletons,graveyard,poison,barbarian_barrel|Splashyard com Skeletons|56.8|17.6K
-minion_giant,cannon_ev,archer_queen_ev,knight,skeletons,electro_spirit,lightning,the_log|Minion Giant Archer Queen Control|55.7|31.5K
-electro_giant_ev,bowler_hero,baby_dragon_ev,hunter,goblin_hut,lightning,tornado,barbarian_barrel|E-Giant Beatdown com Hunter|57.6|12.6K
-wizard_ev,barbarian_king,zap_ev,ram_rider,bandit,royal_ghost,void,barbarian_barrel|Barbarian King Bridge Spam|55.2|42.2K
-battle_ram_ev,electro_wizard_hero,royal_ghost_ev,pekka,furnace,bandit,fireball,zap|PEKKA Bridge Spam com Furnace|57.4|13.0K
-witch_ev,skeleton_king,skeleton_army_ev,night_witch,elixir_golem,void,rage,goblin_curse|Elixir Golem com Void e Rage|54.7|82.1K
-battle_ram_ev,golden_knight,royal_ghost_ev,ronin,electro_wizard,furnace,bandit,arrows|Golden Knight Bridge Spam|57.0|14.8K
-royal_hogs,royal_recruits_ev,archer_queen_ev,zappies,goblin_cage,electro_spirit,arrows,barbarian_barrel|Royal Hogs Recruits com Archer Queen|57.7|11.2K
-battle_ram_ev,wizard_hero,royal_ghost_ev,giant_skeleton,mother_witch,zappies,vines,barbarian_barrel|Giant Skeleton Bridge Spam com Hero Wizard|56.4|17.8K
-mortar_ev,skeleton_king,skeleton_barrel_ev,cannon_cart,rascals,dart_goblin,fireball,barbarian_barrel|Mortar Bait com SK|57.4|11.9K`;
+const RANKED = `knight,tesla_ev,archer_queen_ev,x-bow,skeletons,electro_spirit,fireball,the_log|X-Bow Siege com Archer Queen|54.8|728
+tesla_ev,ice_wizard_hero,skeletons_ev,minion_giant,knight,fire_spirit,lightning,barbarian_barrel|Minion Giant Cycle com Tesla|68.0|103
+cannon_ev,ice_wizard_hero,bats_ev,minion_giant,knight,lightning,skeletons,barbarian_barrel|Minion Giant Cycle 3.0|53.6|1.1K
+baby_dragon_ev,dark_prince_hero,goblin_cage_ev,electro_giant,lightning,ice_wizard,tornado,barbarian_barrel|E-Giant Beatdown com Lightning|58.4|231
+fireball,royal_hogs_ev,archer_queen_ev,knight,goblin_hut,skeletons,electro_spirit,barbarian_barrel|Royal Hogs 3.1 com Goblin Hut|56.1|369
+cannon,royal_hogs_ev,archer_queen_ev,fire_spirit,skeletons,earthquake,royal_delivery,the_log|Royal Hogs EQ 2.9 com Fire Spirit|65.1|106
+cannon,royal_hogs_ev,archer_queen_ev,ice_spirit,earthquake,skeletons,the_log,royal_delivery|Royal Hogs EQ 2.9|52.8|2.1K
+cannon_ev,ice_wizard_hero,bats_ev,minion_giant,knight,lightning,skeletons,the_log|Minion Giant Cycle com Log|57.3|260
+knight,tesla_ev,archer_queen_ev,the_log,void,x-bow,electro_spirit,skeletons|X-Bow Siege com Void|61.1|131
+barbarians,battle_ram_ev,archer_queen_ev,royal_ghost,bandit,arrows,heal_spirit,elixir_collector|Archer Queen Bridge Spam com Collector|53.9|553
+battle_ram_ev,barbarian_king,zap_ev,royal_ghost,ronin,mother_witch,bandit,goblin_demolisher|Battle Ram Bridge Spam com Barbarian King|54.8|372
+goblin_barrel_ev,valkyrie_hero,skeleton_army_ev,cannon,wall_breakers,dart_goblin,ice_spirit,princess|Log Bait com Wall Breakers|54.9|344
+pekka_ev,barbarian_king,zap_ev,ram_rider,bandit,royal_ghost,barbarian_barrel,mother_witch|PEKKA Ram Rider com Barbarian King|61.8|102
+tesla_ev,little_prince,knight_ev,skeletons,graveyard,poison,ice_spirit,barbarian_barrel|Graveyard Control com Tesla|59.8|122
+earthquake,royal_hogs_ev,archer_queen_ev,skeletons,ice_spirit,royal_delivery,the_log,bomb_tower|Royal Hogs EQ com Bomb Tower|56.6|196
+royal_ghost,mega_knight_ev,archer_queen_ev,void,ram_rider,bandit,archers,zap|Mega Knight Ram Rider com Archers|60.0|115
+goblin_barrel_ev,knight_hero,skeleton_army_ev,ice_spirit,rocket,the_log,princess,inferno_tower|Log Bait com Rocket|55.6|243
+skeleton_army_ev,skeleton_king,witch_ev,void,arrows,elixir_golem,rage,night_witch|Elixir Golem com Rage|57.9|145
+cannon_ev,little_prince,skeletons_ev,minion_giant,void,knight,fire_spirit,barbarian_barrel|Minion Giant com Void|59.5|116
+dark_prince,goblin_barrel_ev,archer_queen_ev,barbarians,bandit,princess,rascals,giant_snowball|Log Bait com Archer Queen|57.4|115
+skeletons,knight_ev,archer_queen_ev,bomb_tower,barbarian_barrel,minion_giant,electro_spirit,void|Minion Giant com Archer Queen|55.1|156
+ice_golem,tesla_ev,archer_queen_ev,x-bow,skeletons,fire_spirit,fireball,the_log|X-Bow Siege com Fire Spirit|55.1|158
+the_log,cannon_ev,archer_queen_ev,ice_golem,skeletons,fireball,x-bow,fire_spirit|X-Bow Siege com Fireball|55.6|133
+skeleton_barrel_ev,skeleton_king,barbarians_ev,suspicious_bush,goblin_demolisher,void,mother_witch,zappies|Bush Bait com Barbarians|57.8|90
+knight,tesla_ev,archer_queen_ev,fire_spirit,skeletons,fireball,the_log,x-bow|X-Bow Siege com Tesla|56.6|106
+skeleton_barrel_ev,skeleton_king,skeleton_army_ev,suspicious_bush,goblin_demolisher,void,barbarians,mother_witch|Bush Bait com Void|53.9|178
+ram_rider,mega_knight_ev,archer_queen_ev,void,royal_ghost,bandit,heal_spirit,rage|Mega Knight Ram Rider com Heal Spirit|55.0|120
+inferno_dragon_ev,balloon_hero,barbarians_ev,miner,lava_hound,void,skeleton_dragons,arrows|Lavaloon com Barbarians|53.4|161
+electro_giant_ev,mighty_miner,skeleton_barrel_ev,suspicious_bush,fireball,goblin_gang,dart_goblin,minions|E-Giant Beatdown com Mighty Miner|54.7|95
+goblin_drill_ev,knight_hero,giant_snowball_ev,void,bomber,fire_spirit,skeletons,tesla|Goblin Drill Cycle com Void|54.6|97
+royal_ghost_ev,electro_wizard_hero,battle_ram_ev,fireball,bandit,magic_archer,pekka,zap|PEKKA Bridge Spam|53.8|106
+inferno_dragon_ev,skeleton_king,skeleton_army_ev,miner,golem,night_witch,goblin_curse,zap|Golem Miner com Skeleton King|52.3|172
+barbarian_barrel,royal_recruits_ev,archer_queen_ev,royal_hogs,arrows,goblin_cage,electro_spirit,zappies|Royal Hogs Recruits com Archer Queen|51.2|371
+elite_barbarians_ev,mini_pekka_hero,zap_ev,golem,phoenix,night_witch,bomber,arrows|Golem Night Witch|52.1|169
+royal_ghost_ev,barbarian_king,zap_ev,ram_rider,void,barbarian_barrel,bandit,mother_witch|Barbarian King Bridge Spam com Mother Witch|52.8|108
+giant_snowball_ev,bowler_hero,witch_ev,giant,arrows,graveyard,zappies,guards|Giant Graveyard|51.0|382
+archers_ev,knight_hero,tesla_ev,fireball,x-bow,electro_spirit,the_log,skeletons|X-Bow 3.0 com Electro Spirit|52.1|117
+void,goblin_drill_ev,archer_queen_ev,knight,fire_spirit,skeletons,giant_snowball,bomb_tower|Goblin Drill Cycle com Archer Queen|50.9|405
+wall_breakers,mega_knight_ev,archer_queen_ev,prince,bandit,arrows,goblin_gang,zap|Mega Knight Wall Breakers com Goblin Gang|52.3|88
+electro_giant_ev,bowler_hero,baby_dragon_ev,knight,lightning,goblin_hut,tornado,barbarian_barrel|E-Giant Beatdown com Knight|50.3|145
+archers_ev,bowler_hero,giant_snowball_ev,giant,graveyard,zappies,barbarians,arrows|Giant Graveyard com Barbarians|50.3|147
+wizard_ev,barbarian_king,zap_ev,ram_rider,void,royal_ghost,bandit,barbarian_barrel|Barbarian King Bridge Spam|50.1|435
+musketeer_ev,balloon_hero,skeletons_ev,miner,bomb_tower,giant_snowball,barbarian_barrel,ice_golem|Balloon Miner Cycle|50.0|106
+minion_horde_ev,giant_hero,zap_ev,bats,mini_pekka,arrows,skeleton_army,sparky|Giant Beatdown com Minion Horde|49.7|189
+firecracker_ev,mighty_miner,tesla_ev,electro_spirit,skeletons,hog_rider,earthquake,barbarian_barrel|Hog EQ Cycle com Barbarian Barrel|49.7|173
+royal_giant_ev,barbarian_barrel_hero,royal_ghost_ev,hunter,fisherman,fireball,skeletons,electro_spirit|Royal Giant Cycle 3.0|49.3|351
+skeleton_army_ev,skeleton_king,witch_ev,elixir_golem,void,night_witch,arrows,goblin_curse|Elixir Golem com Void|48.9|221
+skeleton_army_ev,skeleton_king,wizard_ev,elixir_golem,void,night_witch,goblin_curse,arrows|Elixir Golem com Evo Wizard|48.6|208
+giant_snowball_ev,electro_wizard_hero,baby_dragon_ev,bandit,pekka,ram_rider,lightning,barbarian_barrel|PEKKA Ram Rider Bridge Spam|49.0|408
+skeleton_barrel_ev,skeleton_king,mortar_ev,goblin_demolisher,void,mother_witch,goblin_gang,zappies|Mortar Bait com Void|48.4|213
+electro_giant_ev,bowler_hero,baby_dragon_ev,barbarian_barrel,lightning,goblin_hut,tornado,hunter|E-Giant Beatdown com Hunter|48.0|273
+skeleton_barrel_ev,skeleton_king,skeleton_army_ev,suspicious_bush,goblin_demolisher,void,mother_witch,zappies|Bush Bait com Skeleton King|48.8|733
+goblin_barrel_ev,knight_hero,skeleton_army_ev,princess,dart_goblin,ice_spirit,the_log,inferno_tower|Log Bait com Evo Skeleton Army|46.7|199
+giant_snowball_ev,little_prince,goblin_drill_ev,void,knight,skeletons,fire_spirit,bomb_tower|Goblin Drill Cycle com Bomb Tower|48.0|415
+baby_dragon_ev,barbarian_king,knight_ev,ram_rider,void,bomber,skeletons,rage|Ram Rider Bridge Spam com Barbarian King|47.1|541
+hunter_ev,monk,royal_giant_ev,electro_spirit,fisherman,fireball,skeletons,barbarian_barrel|Royal Giant Cycle com Monk|44.2|206
+ram_rider,mega_knight_ev,archer_queen_ev,void,royal_ghost,bandit,electro_spirit,rage|Mega Knight Ram Rider com Void|43.2|190
+baby_dragon_ev,mega_minion_hero,zap_ev,lava_hound,minion_giant,void,barbarians,tombstone|Lava Hound com Minion Giant|47.1|805
+tesla_ev,mighty_miner,firecracker_ev,earthquake,hog_rider,electro_spirit,the_log,skeletons|Hog EQ Cycle 2.8 com Log|39.9|173
+cannon_ev,musketeer_hero,skeletons_ev,ice_golem,hog_rider,fireball,the_log,ice_spirit|Hog Cycle 2.6|44.8|489`;
 
 const CROWN = `cannon,royal_hogs_ev,archer_queen_ev,skeletons,ice_spirit,earthquake,royal_delivery,the_log|Royal Hogs EQ 2.9|59.6|20.8K
 lumberjack_ev,bowler_hero,battle_ram_ev,giant_skeleton,mother_witch,zappies,bandit,arrows|Giant Skeleton Bridge Spam|59.2|19.4K
