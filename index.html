@@ -104,7 +104,7 @@ footer{background:var(--top);color:#d3e0ff;padding-block:28px;font-size:15px}foo
     <p>Esses descontos são uma estimativa minha, não um dado do jogo. A nota serve para comparar decks entre si, não para prever sua taxa de vitória.</p></div>
   <div><h2>De onde vêm os dados</h2>
     <div id="src"></div><p id="srcn"></p>
-    <p>No duelo, junto decks da Crown Series, de Ranked e da guerra de clãs, que também exige 4 decks sem repetir carta. Cada deck é comparado com a média do modo de onde veio, porque as taxas da guerra são mais altas.</p>
+    <p>No duelo, junto decks do fim de semana mais recente da Crown Series, de Ranked e da guerra de clãs, que também exige 4 decks sem repetir carta. Cada deck é comparado com a média do modo de onde veio, porque as taxas da guerra são mais altas.</p>
     <p>O link do jogo leva as cartas, mas não garante a evolução ou o herói: confira as formas antes de salvar.</p><p>Limites de nível por liga: <a href="https://supercell.com/en/games/clashroyale/blog/news/crown-series/">Supercell</a>. Artes das cartas: Supercell, obtidas no <a href="https://github.com/RoyaleAPI/cr-api-assets">RoyaleAPI</a> e no DeckRoyale. Página de fã, não oficial e sem vínculo com a Supercell.</p></div>
 </div></footer>
 <div id="say" role="status"></div>
@@ -118,13 +118,14 @@ const PT={archer_queen:'Rainha Arqueira',archers:'Arqueiras',arrows:'Flechas',ba
 const CHAMP='archer_queen golden_knight mighty_miner monk skeleton_king little_prince goblinstein boss_bandit barbarian_king'.split(' ');
 const RAR={c:'Comum',r:'Rara',e:'Épica',l:'Lendária',k:'Campeão'};
 const COPIAS={c:{14:3500,15:5500,16:7500},r:{14:750,15:1000,16:1400},e:{14:100,15:130,16:180},l:{14:12,15:14,16:20},k:{14:8,15:11,16:15}},OURO={14:60000,15:90000,16:120000};
-const LS='cr-decks-1';let S={tab:'ranked',lang:'pt',cap:16,edits:{},avoid:[],arch:'',sort:'nota',q:'',only:false,n:13};
+const LS='cr-decks-1';let S={tab:'ranked',lang:'pt',cap:16,edits:{},avoid:[],busca:'amplo',arch:'',sort:'nota',q:'',only:false,n:13};
 try{S={...S,...JSON.parse(localStorage.getItem(LS)||'{}'),n:13}}catch{}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch{}};
 const BASE={},C={};
 const poe=txt=>{for(const k in BASE)Object.assign(BASE[k],{lv:0,has:0,n:0});for(const t of txt.split(' ')){const[k,id,r,lv,has,max,ex,n]=t.split(',');BASE[k]={k,id:26000000+ +id,r:CHAMP.includes(k)?'k':r,lv:+lv,has:+has,max:+max||BASE[k]?.max||0,ex:+ex||BASE[k]?.ex||0,n:+n}}};poe(CARTAS);
 BASE.barbarian_king??={k:'barbarian_king',id:0,r:'k',lv:0,has:0,max:0,ex:7,n:0};
-for(const l of(RANKED+'\n'+CROWN+'\n'+GUERRA).split('\n'))for(const x of l.split('|')[0].split(',')){const k=x.replace(/_(ev|hero)$/,'');BASE[k]??={k,id:0,r:'l',lv:0,has:0,max:0,ex:0,n:0}}
+const TOPO=typeof RANKED_TOPO==='string'?RANKED_TOPO:'',POP=typeof RANKED_POP==='string'?RANKED_POP:'';
+for(const l of[RANKED,TOPO,POP,CROWN,GUERRA].filter(Boolean).join('\n').split('\n'))for(const x of l.split('|')[0].split(',')){const k=x.replace(/_(ev|hero)$/,'');BASE[k]??={k,id:0,r:'l',lv:0,has:0,max:0,ex:0,n:0}}
 /* conta lida pela tag: {tag,nome,em,cartas}. Sem servidor em config.js, valem os níveis de dados.js */
 const LC='cr-decks-conta',SERV=typeof SERVIDOR==='string'?SERVIDOR.trim().replace(/\/+$/,''):'',TAG0=typeof TAG==='string'?TAG:'';
 const vale=c=>!!c&&typeof c.tag==='string'&&typeof c.nome==='string'&&typeof c.cartas==='string'&&c.cartas.split(' ').every(x=>/^[a-z0-9_-]+,\d+,[crelk],\d+,\d+,\d+,\d+,\d+$/.test(x));
@@ -150,13 +151,19 @@ const parse=(t,src)=>t.split('\n').map(l=>{const[ids,name,wr,g]=l.split('|');con
   return{id:ids,name,wr:+wr,g,n:num(g),src,cards,keys:new Set(cards.map(c=>c.k)),arch:ARCH.find(a=>a[1].test(name))[0],ex:cards.reduce((s,c)=>s+BASE[c.k].ex,0)/8,cyc:cards.map(c=>BASE[c.k].ex).sort((a,b)=>a-b).slice(0,4).reduce((a,b)=>a+b)}});
 const pool=(ds,k)=>{const N=ds.reduce((s,d)=>s+d.n,0),m=ds.reduce((s,d)=>s+d.wr*d.n,0)/N;for(const d of ds)d.adv=(d.wr*d.n+m*k)/(d.n+k)-m;return ds};
 const FT=typeof FONTES==='object'?FONTES:{ranked:{de:'DeckRoyale',ate:ATUALIZADO,partidas:BATALHAS.ranked,peso:8000},crown:{de:'DeckRoyale',ate:ATUALIZADO,partidas:BATALHAS.crown,peso:4000},guerra:{de:'DeckRoyale',ate:ATUALIZADO,partidas:'',peso:1500}};
-const R=pool(parse(RANKED,'Ranked'),FT.ranked.peso),crown=pool(parse(CROWN,'Crown Series'),FT.crown.peso),D=[...crown];for(const d of[...R,...pool(parse(GUERRA,'Guerra de clãs'),FT.guerra.peso)])if(!D.some(x=>x.id===d.id))D.push(d);
+/* listas de Ranked: público amplo, 1.000 melhores do mundo e mais jogados. As duas últimas só existem em dados novos. */
+const RL={amplo:pool(parse(RANKED,'Ranked'),FT.ranked.peso)};if(TOPO)RL.topo=pool(parse(TOPO,'Ranked, topo'),FT.topo.peso);if(POP)RL.pop=pool(parse(POP,'Ranked, populares'),FT.pop.peso);
+const BUSCA=[['amplo','Busca ampla'],['topo','Top 1000'],['pop','Mais populares']].filter(b=>RL[b[0]]);
+const crown=pool(parse(CROWN,'Crown Series'),FT.crown.peso),guerra=pool(parse(GUERRA,'Guerra de clãs'),FT.guerra.peso);
+/* a guerra fica fora do duelo quando está velha e já há decks recentes de sobra */
+const dia=t=>{const[d,m,a]=t.split('/');return Date.UTC(a,m-1,d)/864e5},velha=FT.crown.de==='API'&&dia(ATUALIZADO)-dia(FT.guerra.ate)>7;
+const over=(a,b)=>{for(const k of a.keys)if(b.keys.has(k))return true;return false};
+let R,D;const OV=new Map();
+const buscar=()=>{if(!RL[S.busca])S.busca='amplo';R=RL[S.busca];D=[...crown];for(const d of[...R,...(velha?[]:guerra)])if(!D.some(x=>x.id===d.id))D.push(d);OV.clear();D.forEach(a=>OV.set(a,new Set(D.filter(b=>over(a,b)))))};buscar();
 const lacks=(d,cap)=>{const o=[];for(const c of d.cards){const m=C[c.k];if(!m.lv){o.push({k:c.k,t:'card',p:20});continue}if(m.lv<cap)o.push({k:c.k,t:'lv',p:cap-m.lv});if(c.f&&!(m.has&c.f))o.push({k:c.k,t:c.f,p:2})}return o};
 const nota=(d,cap,l=lacks(d,cap))=>Math.max(1,Math.min(99,Math.round(50+(d.adv-l.reduce((s,x)=>s+x.p,0))*10)));
 const raw=(d,cap)=>d.adv-lacks(d,cap).reduce((s,x)=>s+x.p,0);
 /* ---------- montador de duelo ---------- */
-const over=(a,b)=>{for(const k of a.keys)if(b.keys.has(k))return true;return false};
-const OV=new Map();D.forEach(a=>OV.set(a,new Set(D.filter(b=>over(a,b)))));
 function build(cap,avoid,pins){
   const av=new Set(avoid),list=D.filter(d=>!pins.includes(d)&&[...d.keys].every(k=>C[k].lv&&!av.has(k))&&pins.every(p=>!OV.get(p).has(d))).map(d=>({d,s:raw(d,cap)})).sort((a,b)=>b.s-a.s);
   const best=[],need=4-pins.length,p0=pins.reduce((s,d)=>s+raw(d,cap),0);let floor=-1e9;const KEEP=400;
@@ -179,12 +186,13 @@ const deck=(d,cap,{first,extra='',tag=''}={})=>{const l=lacks(d,cap),u=link(d);
   <details ${first?'open':''}><summary>Como jogar</summary><ul>${PLANO[d.arch].map(t=>`<li>${t}</li>`).join('')}</ul></details>
   <div class="act">${u?`<a class="b main" href="${u}" target="_blank" rel="noopener">Abrir no jogo</a>`:''}${extra}</div></article>`};
 const langBtn=()=>`<button class="b" data-a="lang" id="lang">Nomes em ${S.lang==='pt'?'inglês':'português'}</button>`;
+const buscaSel=(t='Tipo de busca')=>BUSCA.length>1?`<label>${t}<select id="busca">${BUSCA.map(b=>`<option value="${b[0]}" ${S.busca===b[0]?'selected':''}>${b[1]}</option>`).join('')}</select></label>`:'';
 const match=(d,q)=>!q||[d.name,...d.cards.flatMap(c=>[PT[c.k],en(c.k)])].join(' ').replace(/\u00ad/g,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim());
 const app=document.getElementById('app');
 const V={
 ranked(){app.innerHTML=`<div class="intro"><div><h2>Melhores decks de Ranked para você</h2><p>Ranked aceita cartas até o nível 16, então cada nível que falta pesa.</p></div></div>
   <div class="bar"><label>Carta ou deck<input type="search" id="q" placeholder="Ex.: Lenhador" value="${S.q.replace(/["&<]/g,'')}"></label>
-  <label>Estilo<select id="arch"><option value="">Todos</option>${ARCH.map(a=>`<option ${S.arch===a[0]?'selected':''}>${a[0]}</option>`).join('')}</select></label>
+  ${buscaSel()}<label>Estilo<select id="arch"><option value="">Todos</option>${ARCH.map(a=>`<option ${S.arch===a[0]?'selected':''}>${a[0]}</option>`).join('')}</select></label>
   <label>Ordenar por<select id="sort">${[['nota','Nota para você'],['wr','Taxa de vitória'],['n','Mais jogados'],['ex','Elixir mais baixo']].map(o=>`<option value="${o[0]}" ${S.sort===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>
   <label class="chk"><input type="checkbox" id="only" ${S.only?'checked':''}>Só decks prontos</label>${langBtn()}</div><div id="list"></div>`;this.list()},
 list(){const ds=R.map(d=>({d,l:lacks(d,16),s:raw(d,16)})).filter(x=>match(x.d,S.q)&&(!S.arch||x.d.arch===S.arch)&&(!S.only||!x.l.length)).sort((a,b)=>S.sort==='nota'?b.s-a.s:S.sort==='ex'?a.d.ex-b.d.ex:b.d[S.sort]-a.d[S.sort]);
@@ -194,7 +202,7 @@ duelo(){const caps=[[16,'Ligas 9 a 13, King’s League (nível 16)'],[15,'Liga 8
   const all=Object.keys(BASE).filter(k=>!S.avoid.includes(k)&&D.some(d=>d.keys.has(k))).sort((a,b)=>plain(a).localeCompare(plain(b)));
   app.innerHTML=`<div class="intro"><div><h2>Seus 4 decks para o duelo</h2><p>São 32 cartas sem nenhuma repetida. Versão normal, evolução e herói contam como a mesma carta.</p></div></div>
   <div class="bar"><label>Sua liga na Crown Series<select id="cap">${caps.map(c=>`<option value="${c[0]}" ${cap===c[0]?'selected':''}>${c[1]}</option>`).join('')}</select></label>
-  <label>Não usar a carta<select id="avoid"><option value="">Escolher…</option>${all.map(k=>`<option value="${k}">${plain(k)}</option>`).join('')}</select></label>${langBtn()}
+  ${buscaSel('Decks de Ranked')}<label>Não usar a carta<select id="avoid"><option value="">Escolher…</option>${all.map(k=>`<option value="${k}">${plain(k)}</option>`).join('')}</select></label>${langBtn()}
   ${S.avoid.map(k=>`<button class="b" data-a="unavoid" data-k="${k}" aria-label="Voltar a usar ${plain(k)}">Sem ${plain(k)} ✕</button>`).join('')}</div>
   ${cur?`<div class="opts" aria-label="Opções de conjunto">${duel.sets.map((s,i)=>`<button class="b" data-a="opt" data-i="${i}" aria-pressed="${!duel.custom&&i===duel.i}">Opção ${i+1}, nota ${Math.round(s.set.reduce((a,d)=>a+nota(d,cap),0)/4)}</button>`).join('')}${duel.custom?'<button class="b" aria-pressed="true">Seu ajuste</button>':''}</div>${this.set(cur,cap)}`:`<div class="empty"><h3>Não há 4 decks compatíveis</h3><p>Desfixe um deck ou volte a permitir alguma carta.</p>${duel.pins.length?'<p><button class="b" data-a="unpin">Desfixar todos</button></p>':''}</div>`}`},
 set(cur,cap){const uniq=new Set(cur.flatMap(d=>[...d.keys])).size,miss=cur.flatMap(d=>lacks(d,cap));
@@ -229,11 +237,11 @@ const A={lang(){S.lang=S.lang==='pt'?'en':'pt'},more(){S.n+=15;V.list();return 1
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const y=scrollY,q=document.getElementById('cq')?.value,stay=A[b.dataset.a](b);if(!stay){const key=['a','k','d','f','i'].map(x=>b.dataset[x]!=null?`[data-${x}="${b.dataset[x]}"]`:'').join('');draw();scrollTo(0,y);if(q){const i=document.getElementById('cq');i.value=q;filt(q)}app.querySelector(key)?.focus({preventScroll:true})}});
 const filt=v=>{v=v.toLowerCase().trim();app.querySelectorAll('.ed').forEach(e=>e.hidden=!e.dataset.s.includes(v)),app.querySelectorAll('.ed').forEach(e=>e.style.display=e.hidden?'none':'')};
 app.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){S.q=t.value;S.n=13;V.list();save()}else if(t.id==='cq')filt(t.value)});
-app.addEventListener('change',e=>{const t=e.target;if(t.id==='arch'||t.id==='sort'){S[t.id]=t.value;S.n=13;V.list();save()}else if(t.id==='only'){S.only=t.checked;S.n=13;V.list();save()}else if(t.id==='cap'){S.cap=+t.value;fresh();draw()}else if(t.id==='avoid'&&t.value){S.avoid.push(t.value);duel.pins=duel.pins.filter(d=>!d.keys.has(t.value));fresh();draw()}});
+app.addEventListener('change',e=>{const t=e.target;if(t.id==='arch'||t.id==='sort'){S[t.id]=t.value;S.n=13;V.list();save()}else if(t.id==='only'){S.only=t.checked;S.n=13;V.list();save()}else if(t.id==='busca'){const era=S.busca;S.busca=t.value;if(t.value==='pop')S.sort='n';else if(era==='pop'&&S.sort==='n')S.sort='nota';S.n=13;buscar();duel.pins=[];fresh();draw();document.getElementById('busca')?.focus()}else if(t.id==='cap'){S.cap=+t.value;fresh();draw()}else if(t.id==='avoid'&&t.value){S.avoid.push(t.value);duel.pins=duel.pins.filter(d=>!d.keys.has(t.value));fresh();draw()}});
 const go=t=>{if(V[t]&&t!=='list'&&t!=='set'){S.tab=t;draw()}};
 document.querySelector('nav').addEventListener('click',e=>{const t=e.target.dataset.t;if(t){history.replaceState(null,'','#'+t);go(t)}});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
-const fonte=()=>{const p=[['ranked','Ranked'],['crown','Crown Series'],['guerra','Guerra de clãs']].map(([k,n])=>{const f=FT[k];return`<li>${n}: ${f.de==='API'?'API oficial do jogo, partidas entre os melhores jogadores':'<a href="https://deckroyale.gg/best-decks">DeckRoyale</a>'}, 7 dias até ${f.ate}${f.partidas?` (${f.partidas} de partidas)`.replace(/(\d|mil) de partidas/,'$1 partidas'):''}.</li>`}).join('');
+const fonte=()=>{const p=[['ranked',TOPO||POP?'Ranked, busca ampla':'Ranked'],['topo','Ranked, top 1000'],['pop','Ranked, mais populares'],['crown','Crown Series'],['guerra','Guerra de clãs']].filter(([k])=>FT[k]&&(k!=='topo'||TOPO)&&(k!=='pop'||POP)).map(([k,n])=>{const f=FT[k];return`<li>${n}: ${f.de==='API'?`API oficial do jogo, partidas de ${f.quem||'jogadores do topo mundial'}`:'<a href="https://deckroyale.gg/best-decks">DeckRoyale</a>'}, ${f.periodo?'de '+f.periodo:'7 dias até '+f.ate}${f.partidas?` (${f.partidas} de partidas)`.replace(/(\d|mil) de partidas/,'$1 partidas'):''}${k==='guerra'&&velha?'. Fora do duelo por enquanto, por ser antiga':''}.</li>`}).join('');
   document.getElementById('src').innerHTML=`<p>Decks:</p><ul>${p}</ul>`;document.getElementById('srcn').textContent=conta?`Níveis das cartas: API oficial do jogo, lidos em ${lido()}.`:`Níveis das cartas: retrato de ${lido()}.`};fonte();
 const h=location.hash.slice(1);if(['ranked','duelo','upgrades','cartas'].includes(h))S.tab=h;draw();
 /* ---------- níveis pela tag ---------- */
@@ -253,7 +261,7 @@ $('tag').value=conta?'#'+conta.tag:TAG0&&'#'+limpa(TAG0);
 $('ftag').addEventListener('submit',e=>{e.preventDefault();puxar($('tag').value)});
 if(!SERV){$('tag').disabled=$('btag').disabled=true;aviso(`A busca pela tag ainda não foi ligada neste site. Por enquanto, valem os níveis de ${lido()}.`)}else if(conta||TAG0)puxar(conta?.tag||TAG0,true);
 addEventListener('claude:export',e=>{if(S.tab==='ranked')e.detail.setRows('#list',R.map(d=>({Deck:d.name,Nota:nota(d,16),'Vitória %':d.wr,Partidas:d.g,Cartas:d.cards.map(c=>plain(c.k)).join(', ')})))});
-window.__t={R,D,build,nota,lacks,raw,C};
+window.__t={get R(){return R},get D(){return D},RL,crown,build,nota,lacks,raw,C};
 }
 </script>
 </body>
