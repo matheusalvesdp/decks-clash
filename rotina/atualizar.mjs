@@ -19,7 +19,8 @@ const REGRA = {
   ranked: { partidas: 80, jogadores: 8, max: 80, lista: 30, peso: 600 }, // público amplo
   topo: { partidas: 80, jogadores: 8, max: 80, lista: 30, peso: 600 }, // 1.000 melhores do mundo
   pop: { partidas: 40, jogadores: 8, max: 60, lista: 30, peso: 600, popular: true }, // mais jogados do público amplo
-  crown: { partidas: 25, jogadores: 4, max: 60, lista: 15, peso: 300 }, // duelo: mínimo leve, só o fim de semana mais recente
+  crown: { partidas: 40, jogadores: 8, max: 60, lista: 30, peso: 300 }, // duelo: só o fim de semana mais recente
+  leve: { partidas: 25, jogadores: 4, max: 60, lista: 15, peso: 300 }, // duelo com poucos dados
   guerra: { partidas: 40, jogadores: 5, max: 50, lista: 20, peso: 600 },
 };
 
@@ -189,11 +190,12 @@ function periodo(ps) { const ts = ps.map(p => p[1]).sort((a, b) => a - b), q = x
 // Escolhe as partidas de cada lista. A segunda opção só vale se a primeira não tiver decks suficientes.
 function opcoes(partidas) {
   const de = m => partidas.filter(p => p[2] === m), rk = de('ranked'), geral = rk.filter(p => p[8] !== 't'), cr = de('crown');
-  const ss = [...new Set(cr.map(p => semana(p[1])))].sort((a, b) => b - a), ult = cr.filter(p => semana(p[1]) === ss[0]), dois = cr.filter(p => semana(p[1]) >= ss[1]);
+  const ss = [...new Set(cr.map(p => semana(p[1])))].sort((a, b) => b - a), ult = cr.filter(p => semana(p[1]) === ss[0]), dois = cr.filter(p => semana(p[1]) >= (ss[1] ?? ss[0]));
   const amplo = 'jogadores de Ranked de vários países', topo = 'jogadores entre os 1.000 melhores do mundo';
   return {
     ranked: [[geral, amplo], [rk, amplo + ' e do topo mundial']], topo: [[rk.filter(p => p[8] === 't'), topo]], pop: [[geral, amplo], [rk, amplo + ' e do topo mundial']],
-    crown: [[ult, amplo + ' e do topo mundial'], ...(ss.length > 1 ? [[dois, amplo + ' e do topo mundial']] : [])], guerra: [[de('guerra'), amplo + ' e do topo mundial']],
+    // Duelo: último fim de semana, depois os dois últimos; só então afrouxa o mínimo, na mesma ordem.
+    crown: [[ult, REGRA.crown], [dois, REGRA.crown], [ult, REGRA.leve], [dois, REGRA.leve]].map(([p, r]) => [p, amplo + ' e do topo mundial', r]), guerra: [[de('guerra'), amplo + ' e do topo mundial']],
   };
 }
 
@@ -225,15 +227,15 @@ async function principal() {
   const F = velho.FONTES || { ranked: { de: 'DeckRoyale', ate: velho.ATUALIZADO, partidas: velho.BATALHAS.ranked, peso: 8000 }, crown: { de: 'DeckRoyale', ate: velho.ATUALIZADO, partidas: velho.BATALHAS.crown, peso: 4000 }, guerra: { de: 'DeckRoyale', ate: velho.ATUALIZADO, partidas: '', peso: 1500 } };
   const L = { ranked: velho.RANKED, topo: velho.RANKED_TOPO || '', pop: velho.RANKED_POP || '', crown: velho.CROWN, guerra: velho.GUERRA }, op = opcoes(partidas);
   for (const m of ['ranked', 'topo', 'pop', 'crown', 'guerra']) {
-    const serve = s => s.decks.length >= REGRA[m].lista && s.decks.every(d => d.id.split(',').every(c => base(c) in info));
-    let [ps, quem] = op[m][0], s = somar(ps, REGRA[m]), ok = serve(s);
-    for (const [p2, q2] of op[m].slice(1)) if (!ok) { const s2 = somar(p2, REGRA[m]); if (serve(s2)) { ps = p2; quem = q2; s = s2; ok = true; } }
-    diz(''); diz(`== ${m}: ${s.jogos} jogos, ${s.distintos} decks diferentes, ${s.bons} com amostra mínima (${REGRA[m].partidas} partidas e ${REGRA[m].jogadores} jogadores). ${ok ? 'Lista nova pronta' : (L[m] ? `Mantém a lista de ${F[m]?.ate}` : 'Lista fica vazia')}. Partidas de ${ps.length ? periodo(ps) : '-'}`);
+    const serve = (s, r) => s.decks.length >= r.lista && s.decks.every(d => d.id.split(',').every(c => base(c) in info));
+    let [ps, quem, r = REGRA[m]] = op[m][0], s = somar(ps, r), ok = serve(s, r);
+    for (const [p2, q2, r2 = REGRA[m]] of op[m].slice(1)) if (!ok) { const s2 = somar(p2, r2); if (serve(s2, r2)) { ps = p2; quem = q2; r = r2; s = s2; ok = true; } }
+    diz(''); diz(`== ${m}: ${s.jogos} jogos, ${s.distintos} decks diferentes, ${s.bons} com amostra mínima (${r.partidas} partidas e ${r.jogadores} jogadores). ${ok ? 'Lista nova pronta' : (L[m] ? `Mantém a lista de ${F[m]?.ate}` : 'Lista fica vazia')}. Partidas de ${ps.length ? periodo(ps) : '-'}`);
     usados.clear();
     // O mesmo deck leva o mesmo nome em todas as listas.
     const ls = s.decks.map(d => { let nome = apelidos.get(d.id); if (!nome || usados.has(nome)) nome = nomear(d.id, nomes, usados, info); usados.add(nome); if (!apelidos.has(d.id)) apelidos.set(d.id, nome); return { ...d, nome }; });
     ls.slice(0, 25).forEach((d, i) => diz(`${String(i + 1).padStart(2)}. ${d.nome} | ${d.wr.toFixed(1)}% | ${d.n} partidas | ${d.j} jogadores | ${d.id}`));
-    if (ok) { L[m] = ls.map(d => [d.id, d.nome, d.wr.toFixed(1), d.n < 1000 ? d.n : (d.n / 1000).toFixed(1) + 'K'].join('|')).join('\n'); F[m] = { de: 'API', quem, ate: periodo(ps).slice(-10), periodo: periodo(ps), partidas: mil(s.jogos), peso: REGRA[m].peso }; }
+    if (ok) { L[m] = ls.map(d => [d.id, d.nome, d.wr.toFixed(1), d.n < 1000 ? d.n : (d.n / 1000).toFixed(1) + 'K'].join('|')).join('\n'); F[m] = { de: 'API', quem, ate: periodo(ps).slice(-10), periodo: periodo(ps), partidas: mil(s.jogos), peso: r.peso }; }
   }
   comparar(partidas);
   const dias = new Map(); for (const p of partidas) if (p[2] === 'crown') { const d = new Date(p[1]).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'short', day: '2-digit', month: '2-digit' }); dias.set(d, [(dias.get(d)?.[0] || 0) + 1, p[1]]); }
