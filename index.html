@@ -66,11 +66,13 @@ details ul{margin:4px 0 0;padding-left:18px}details li{margin-bottom:4px}
 .sum{background:var(--panel);border-radius:16px;padding:14px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
 .sum .nota{font-size:40px}
 .rk{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.rk>li{background:var(--panel);border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:minmax(200px,1.1fr) minmax(150px,.8fr) minmax(0,2.6fr);gap:8px 18px;align-items:center}
-.rk .who{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center}.rk .pos{font:400 25px/1 "Lilita One",sans-serif;color:var(--elixir);text-align:center}
+.rk>li{background:var(--panel);border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:minmax(190px,.9fr) minmax(0,1.6fr) minmax(0,1.6fr);gap:10px 20px;align-items:start}
+.rk .who{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:start}.rk .res{margin-top:6px}.rk .cap{font-size:14px;color:var(--mute);margin-bottom:4px}.rk .cap b{color:var(--ink)}.rk .pos{font:400 25px/1 "Lilita One",sans-serif;color:var(--elixir);text-align:center}
 .rk h3{font:700 17px/1.2 Barlow,sans-serif;overflow-wrap:anywhere}.rk small{display:block;color:var(--mute);font-size:14px;line-height:1.35;overflow-wrap:anywhere}
 .rk .cards{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-width:620px}.rk .c .l,.rk .c .x,.rk .c b{display:none}.rk .c.miss i{filter:none}
 .rk .meu{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:14px;margin-top:5px}.rk .meu a{color:inherit;font-weight:700;padding-block:4px}
+.rk .vs{font-size:14px;margin-top:7px}.rk .bal{height:8px;border-radius:4px;background:var(--elixir);margin-block:4px;overflow:hidden}.rk .bal i{display:block;height:100%;background:var(--btn);border-right:2px solid var(--panel)}
+.rk .lg{display:flex;justify-content:space-between;gap:12px}.rk .lg span+span{text-align:right}
 .more{display:flex;justify-content:center;margin-top:18px}
 .empty{background:var(--panel);border-radius:16px;padding:24px}
 .col{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:10px}
@@ -85,7 +87,7 @@ footer{background:var(--top);color:#d3e0ff;padding-block:28px;font-size:15px}foo
 .tag .b.main{background:#fff;border-color:#fff;color:#10204a}
 .tag .bad{color:#ffc9a8;font-weight:600}
 #say{position:fixed;left:50%;bottom:18px;translate:-50% 0;background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}#say.on{opacity:1}
-@media(max-width:760px){.first .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.duo,footer .two{grid-template-columns:minmax(0,1fr)}nav button{padding-inline:13px;font-size:17px}.rk>li{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:12px}.rk .who{grid-template-columns:32px minmax(0,1fr);gap:8px}.rk .dk{grid-column:1/-1}.rk .res{text-align:right}.up li{grid-template-columns:64px minmax(0,1fr)}.up li>:last-child{grid-column:2}}
+@media(max-width:760px){.first .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.duo,footer .two{grid-template-columns:minmax(0,1fr)}nav button{padding-inline:13px;font-size:17px}.rk>li{grid-template-columns:minmax(0,1fr);padding:12px}.rk .who{grid-template-columns:32px minmax(0,1fr);gap:8px}.up li{grid-template-columns:64px minmax(0,1fr)}.up li>:last-child{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -113,6 +115,7 @@ footer{background:var(--top);color:#d3e0ff;padding-block:28px;font-size:15px}foo
     <div id="src"></div><p id="srcn"></p>
     <p>No duelo, junto decks do fim de semana mais recente da Crown Series, de Ranked e da guerra de clãs, que também exige 4 decks sem repetir carta. Cada deck é comparado com a média do modo de onde veio, porque as taxas da guerra são mais altas.</p>
     <p>Ranking: API oficial do jogo, lida na hora em que você abre a aba. A última partida pode levar alguns minutos para aparecer.</p>
+    <p id="cfn"></p>
     <p>O link do jogo leva as cartas, mas não garante a evolução ou o herói: confira as formas antes de salvar.</p><p>Limites de nível por liga: <a href="https://supercell.com/en/games/clashroyale/blog/news/crown-series/">Supercell</a>. Artes das cartas: Supercell, obtidas no <a href="https://github.com/RoyaleAPI/cr-api-assets">RoyaleAPI</a> e no DeckRoyale. Página de fã, não oficial e sem vínculo com a Supercell.</p></div>
 </div></footer>
 <div id="say" role="status"></div>
@@ -229,7 +232,7 @@ cartas(){const ks=Object.keys(BASE).sort((a,b)=>C[a].lv-C[b].lv||plain(a).locale
   <div class="bar"><label>Buscar carta<input type="search" id="cq" placeholder="Nome da carta"></label></div>
   <div class="col">${ks.map(k=>{const m=C[k],t=(f,n)=>BASE[k].max&f?`<button class="b" data-a="has" data-k="${k}" data-f="${f}" aria-pressed="${!!(m.has&f)}" aria-label="${n} de ${plain(k)}">${n}</button>`:'';
     return`<div class="ed" data-s="${(plain(k)+' '+(PT[k]||'')+' '+en(k)).replace(/\u00ad/g,'').toLowerCase()}">${tile(k)}<div class="s"><button class="b" data-a="lv" data-k="${k}" data-d="-1" aria-label="Diminuir nível de ${plain(k)}">−</button><button class="b" data-a="lv" data-k="${k}" data-d="1" aria-label="Aumentar nível de ${plain(k)}">+</button>${t(1,'Evo')}${t(2,'Herói')}</div></div>`}).join('')}</div>`},
-ranking(){app.innerHTML=`<div class="intro"><div><h2>Melhores do mundo em Ranked</h2><p>Os 100 primeiros agora, com a última partida de Ranked de cada um e o deck que usaram.</p></div></div>
+ranking(){app.innerHTML=`<div class="intro"><div><h2>Melhores do mundo em Ranked</h2><p>Os 100 primeiros agora, com a última partida de Ranked de cada um, os dois decks e quem tinha vantagem.</p></div></div>
   <div class="bar"><button class="b main" data-a="rkatual" id="rkb">Atualizar</button><p id="rks" role="status" style="flex:1 1 200px;align-self:center"></p>${langBtn()}</div><div id="rk"></div>`;rkDraw();if(SERV&&Date.now()-RK.em>12e4)rkLer()}
 };
 const $=i=>document.getElementById(i),ERRO={tag:'Essa tag não parece válida. Ela fica no seu perfil do jogo, embaixo do nome, e só usa os caracteres 0289PYLQGRJCUV.','nao-achei':'Não encontrei nenhum jogador com essa tag. Confira se digitou certo.',limite:'Muitas consultas seguidas. Espere um minuto e tente de novo.',manutencao:'O jogo está em manutenção. Tente mais tarde.',chave:'A Supercell recusou a chave. Confira se ela ainda existe e se foi colada inteira na Cloudflare.','sem-chave':'O servidor está sem a chave. Crie o secret CHAVE_CLASH na Cloudflare.','chave-incompleta':'A chave guardada na Cloudflare está incompleta. Cole o token inteiro de novo.',site:'O servidor não aceita pedidos deste endereço.',jogo:'O jogo não respondeu agora. Tente de novo daqui a pouco.',rede:'Não consegui falar com o servidor. Confira a internet e tente de novo.'};
@@ -238,15 +241,26 @@ const RK={lista:[],jogos:{},n:20,em:0,lendo:0,erro:''},html=t=>String(t).replace
 const NOMES=new Map([...crown,...Object.values(RL).flat()].map(d=>[[...d.keys].sort().join(),d.name]));
 const ha=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'agora há pouco':m<60?`há ${m} min`:m<1440?`há ${Math.floor(m/60)} h`:m<2880?'há 1 dia':`há ${Math.floor(m/1440)} dias`};
 /* traduz a resposta do servidor; o que vier fora do formato é descartado */
-const rkJogo=j=>{if(!j||typeof j.deck!=='string'||!/^[a-z0-9_-]+(,[a-z0-9_-]+){7}$/.test(j.deck))return null;
-  const cards=j.deck.split(',').map(x=>{const m=x.match(/^(.*?)(_ev|_hero)?$/);return{k:m[1],f:m[2]==='_ev'?1:m[2]?2:0}});
-  for(const{k}of cards){BASE[k]??={k,id:0,r:'l',lv:0,has:0,max:0,ex:0,n:0};C[k]??={...BASE[k]}}
-  return{em:+j.em||0,a:+j.coroas||0,b:+j.contra||0,pts:+j.pontos||0,rival:String(j.rival||''),cards,nome:NOMES.get(cards.map(c=>c.k).sort().join())||''}};
+const rkDeck=t=>{if(typeof t!=='string'||!/^[a-z0-9_-]+(,[a-z0-9_-]+){7}$/.test(t))return null;
+  const cards=t.split(',').map(x=>{const m=x.match(/^(.*?)(_ev|_hero)?$/);return{k:m[1],f:m[2]==='_ev'?1:m[2]?2:0}}),ks=cards.map(c=>c.k);
+  for(const k of ks){BASE[k]??={k,id:0,r:'l',lv:0,has:0,max:0,ex:0,n:0};C[k]??={...BASE[k]}}
+  const e=CF?CF.estilos.findIndex(([c])=>c.split(',').every(x=>ks.includes(x))):-1;
+  return{cards,e,nome:NOMES.get(ks.slice().sort().join())||(e<0?'':CF.estilos[e][1])}};
+const rkJogo=j=>{const d=rkDeck(j?.deck);return d&&{...d,em:+j.em||0,a:+j.coroas||0,b:+j.contra||0,pts:+j.pontos||0,rival:String(j.rival||''),r:rkDeck(j.deckRival)}};
+/* vantagem do estilo a sobre o b, pelas partidas que a rotina guardou */
+const CF=typeof CONFRONTOS==='object'&&CONFRONTOS?.pares?CONFRONTOS:null,PAR=new Map((CF?CF.pares.split(' '):[]).map(x=>{const[a,b,n,p]=x.split(',').map(Number);return[a+','+b,{n,p}]}));
+const confronto=(a,b)=>{if(!CF||a<0||b<0)return null;if(a===b)return{igual:1};const x=PAR.get(a+','+b);if(x)return x;const y=PAR.get(b+','+a);return y?{n:y.n,p:100-y.p}:{poucos:1}};
+const rkVs=(j,quem)=>{if(!j.r||!CF)return'';const c=confronto(j.e,j.r.e),t=x=>`<div class="vs"><p>${x}</p></div>`;
+  if(!c)return t('Vantagem de deck: um dos decks não se encaixa em nenhum estilo conhecido.');if(c.igual)return t(`Vantagem de deck: nenhuma, os dois são ${CF.estilos[j.e][1]}.`);
+  const A=CF.estilos[j.e][1],B=CF.estilos[j.r.e][1];if(c.poucos)return t(`Vantagem de deck: poucas partidas entre ${A} e ${B} para estimar.`);
+  const p=Math.round(c.p),d=Math.abs(c.p-50),lado=c.p>50?quem:j.rival||'o adversário';
+  return`<div class="vs"><p><b>${d<2?'Decks equilibrados':`${d<5?'Leve vantagem':'Vantagem'} de deck para ${html(lado)}`}</b></p><div class="bal" role="img" aria-label="${A} ${p}%, ${B} ${100-p}%"><i style="width:${p}%"></i></div><p class="lg"><span>${A} <b>${p}%</b></span><span><b>${100-p}%</b> ${B}</span></p><small>${c.n.toLocaleString('pt-BR')} partidas entre os dois estilos</small></div>`};
+const rkCartas=d=>`<div class="cards">${d.cards.map(c=>tile(c.k,c.f,16,true)).join('')}</div>`;
 const rkLinha=p=>{const j=RK.jogos[p.tag];let r='<small>Lendo a última partida…</small>',d='';
   if(j===null)r='<small>Sem partida de Ranked no histórico recente</small>';else if(j===0)r='<small>Não consegui ler a última partida</small>';
   else if(j){const l=lacks(j,16),u=link(j),v=j.a-j.b;r=`<span class="${v>0?'ready':v<0?'lack':''}">${v>0?'Vitória':v<0?'Derrota':'Empate'} ${j.a} a ${j.b}</span>${j.pts?` <span>(${j.pts>0?'+':'−'}${Math.abs(j.pts)})</span>`:''}<small>${j.rival?`contra ${html(j.rival)}, `:''}${ha(j.em)}</small>`;
-    d=`<div class="dk"><div class="cards">${j.cards.map(c=>tile(c.k,c.f,16,true)).join('')}</div><div class="meu">${j.nome?`<b>${j.nome}</b>`:''}<span class="${l.length?'lack':'ready'}">${l.length?'Falta para você: '+lackTxt(l):'Você tem tudo pronto'}</span>${u?`<a href="${u}" target="_blank" rel="noopener">Abrir no jogo</a>`:''}</div></div>`}
-  return`<li><div class="who"><span class="pos">${p.pos}</span><div><h3>${html(p.nome)}</h3><small>${p.pontos?p.pontos.toLocaleString('pt-BR')+' pontos':''}${p.cla?`${p.pontos?', ':''}clã ${html(p.cla)}`:''}</small></div></div><div class="res">${r}</div>${d}</li>`};
+    d=`<div class="dk"><p class="cap">Deck usado${j.nome?`: <b>${j.nome}</b>`:''}</p>${rkCartas(j)}<div class="meu"><span class="${l.length?'lack':'ready'}">${l.length?'Falta para você: '+lackTxt(l):'Você tem tudo pronto'}</span>${u?`<a href="${u}" target="_blank" rel="noopener">Abrir no jogo</a>`:''}</div></div>${j.r?`<div class="dk"><p class="cap">Adversário${j.r.nome?`: <b>${j.r.nome}</b>`:''}</p>${rkCartas(j.r)}${rkVs(j,p.nome)}</div>`:''}`}
+  return`<li><div class="who"><span class="pos">${p.pos}</span><div><h3>${html(p.nome)}</h3><small>${p.pontos?p.pontos.toLocaleString('pt-BR')+' pontos':''}${p.cla?`${p.pontos?', ':''}clã ${html(p.cla)}`:''}</small><div class="res">${r}</div></div></div>${d}</li>`};
 const rkDraw=()=>{const e=document.getElementById('rk');if(!e)return;const b=document.getElementById('rkb'),L=RK.lista;const foco=document.activeElement?.dataset?.a==='rkmais';b.disabled=!!RK.lendo||!SERV;
   document.getElementById('rks').textContent=!SERV?'O ranking precisa do servidor, que ainda não foi ligado neste site.':RK.lendo?'Lendo o ranking…':RK.erro?RK.erro:RK.em?`Lido às ${new Date(RK.em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}.`:'';
   e.innerHTML=L.length?`<ol class="rk">${L.slice(0,RK.n).map(rkLinha).join('')}</ol>${L.length>RK.n?`<div class="more"><button class="b" data-a="rkmais">Mostrar mais ${Math.min(20,L.length-RK.n)}</button></div>`:''}`:RK.em&&!RK.lendo&&!RK.erro?'<div class="empty"><h3>O ranking está vazio agora</h3><p>Isso costuma acontecer logo no começo de uma temporada. Tente de novo mais tarde.</p></div>':'';if(foco)e.querySelector('[data-a=rkmais]')?.focus({preventScroll:true})};
@@ -278,7 +292,7 @@ app.addEventListener('change',e=>{const t=e.target;if(t.id==='arch'||t.id==='sor
 const go=t=>{if(V[t]&&t!=='list'&&t!=='set'){S.tab=t;draw()}};
 document.querySelector('nav').addEventListener('click',e=>{const t=e.target.dataset.t;if(t){history.replaceState(null,'','#'+t);go(t)}});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
-const fonte=()=>{const p=[['ranked',TOPO||POP?'Ranked, busca ampla':'Ranked'],['topo','Ranked, top 1000'],['pop','Ranked, mais populares'],['crown','Crown Series'],['guerra','Guerra de clãs']].filter(([k])=>FT[k]&&(k!=='topo'||TOPO)&&(k!=='pop'||POP)).map(([k,n])=>{const f=FT[k];return`<li>${n}: ${f.de==='API'?`API oficial do jogo, partidas de ${f.quem||'jogadores do topo mundial'}`:'<a href="https://deckroyale.gg/best-decks">DeckRoyale</a>'}, ${f.periodo?'de '+f.periodo:'7 dias até '+f.ate}${f.partidas?` (${f.partidas} de partidas)`.replace(/(\d|mil) de partidas/,'$1 partidas'):''}${k==='guerra'&&velha?'. Fora do duelo por enquanto, por ser antiga':''}.</li>`}).join('');
+const fonte=()=>{$('cfn').textContent=CF?`Vantagem de deck: quanto um estilo vence o outro em ${CF.jogos.toLocaleString('pt-BR')} partidas de Ranked, de ${CF.periodo}. Compara estilos, não carta por carta, e não considera a habilidade dos jogadores.`:'';const p=[['ranked',TOPO||POP?'Ranked, busca ampla':'Ranked'],['topo','Ranked, top 1000'],['pop','Ranked, mais populares'],['crown','Crown Series'],['guerra','Guerra de clãs']].filter(([k])=>FT[k]&&(k!=='topo'||TOPO)&&(k!=='pop'||POP)).map(([k,n])=>{const f=FT[k];return`<li>${n}: ${f.de==='API'?`API oficial do jogo, partidas de ${f.quem||'jogadores do topo mundial'}`:'<a href="https://deckroyale.gg/best-decks">DeckRoyale</a>'}, ${f.periodo?'de '+f.periodo:'7 dias até '+f.ate}${f.partidas?` (${f.partidas} de partidas)`.replace(/(\d|mil) de partidas/,'$1 partidas'):''}${k==='guerra'&&velha?'. Fora do duelo por enquanto, por ser antiga':''}.</li>`}).join('');
   document.getElementById('src').innerHTML=`<p>Decks:</p><ul>${p}</ul>`;document.getElementById('srcn').textContent=conta?`Níveis das cartas: API oficial do jogo, lidos em ${lido()}.`:`Níveis das cartas: retrato de ${lido()}.`};fonte();
 const h=location.hash.slice(1);if(['ranked','duelo','upgrades','cartas','ranking'].includes(h))S.tab=h;draw();
 /* ---------- níveis pela tag ---------- */
