@@ -176,6 +176,24 @@ function comparar(partidas) {
   for (const [g, n] of [['t', 'topo mundial'], ['g', 'público geral']]) { diz(''); diz(`== Decks mais jogados: ${n}`); [...dk[g]].sort((a, b) => b[1][0] - a[1][0]).slice(0, 15).forEach(([k, o]) => diz(`${o[0]} partidas, ${(100 * o[1] / o[0]).toFixed(1)}%: ${k}`)); }
 }
 
+// Confrontos: quanto um estilo de deck vence o outro em Ranked, somando topo mundial e público geral.
+// Com poucos jogos, a estimativa fica perto do que se espera pela força geral dos dois estilos (PUXA partidas "médias").
+const PUXA = 100, estilo = d => { const bs = d.split(',').map(base); return REGRAS.findIndex(([c]) => c.split(',').every(x => bs.includes(x))); };
+export function confrontos(partidas) {
+  const geral = REGRAS.map(() => [0, 0]), pares = new Map(); let jogos = 0;
+  for (const p of partidas) {
+    if (p[2] !== 'ranked') continue;
+    let a = estilo(p[3]), b = estilo(p[4]), v = p[5]; if (a < 0 || b < 0) continue;
+    jogos++; if (a === b) continue;
+    geral[a][0]++; geral[a][1] += v; geral[b][0]++; geral[b][1] += 1 - v;
+    if (a > b) { [a, b] = [b, a]; v = 1 - v; }
+    const k = a + ',' + b, o = pares.get(k) || [0, 0]; o[0]++; o[1] += v; pares.set(k, o);
+  }
+  const chance = geral.map(([n, v]) => (v + PUXA / 2) / (n + PUXA)).map(x => x / (1 - x));
+  const lista = [...pares].map(([k, [n, v]]) => { const [a, b] = k.split(',').map(Number), p0 = chance[a] / (chance[a] + chance[b]); return [a, b, n, +(100 * (v + PUXA * p0) / (n + PUXA)).toFixed(1)]; }).filter(x => x[2] >= 50).sort((x, y) => y[2] - x[2]);
+  return { jogos, estilos: REGRAS, pares: lista.map(x => x.join()).join(' '), lista };
+}
+
 /* ---------- arquivos ---------- */
 const abrir = (f, vars) => new Function(fs.readFileSync(arq(f), 'utf8') + `;return{${vars.map(v => `${v}:typeof ${v}==="undefined"?undefined:${v}`).join()}}`)();
 const tagDoSite = () => { try { const t = String(abrir('config.js', ['TAG']).TAG || '').toUpperCase().replace(/[#\s]/g, ''); return /^[0289PYLQGRJCUV]{3,14}$/.test(t) ? '#' + t : ''; } catch { return ''; } };
@@ -214,7 +232,7 @@ async function principal() {
   const ini = Date.now();
   diz(`Relatório da rotina de decks, ${new Date(ini).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })}`); diz(`Modo: ${LIGADA ? 'valendo' : 'teste (não altera o site)'}`); diz('');
   if (!senha) throw Error('Falta o secret CHAVE_CLASH em Settings > Secrets and variables > Actions.');
-  const velho = abrir('dados.js', ['ATUALIZADO', 'JOGADOR', 'NIVEIS', 'BATALHAS', 'FONTES', 'AVISOS', 'CARTAS', 'RANKED', 'RANKED_TOPO', 'RANKED_POP', 'CROWN', 'GUERRA']);
+  const velho = abrir('dados.js', ['ATUALIZADO', 'JOGADOR', 'NIVEIS', 'BATALHAS', 'FONTES', 'AVISOS', 'CARTAS', 'RANKED', 'RANKED_TOPO', 'RANKED_POP', 'CROWN', 'GUERRA', 'CONFRONTOS']);
   const novas = await coletar(), todas = new Map();
   for (const p of [...lerHist(), ...novas.values()]) if (p[1] >= ini - DIAS[p[2]] * DIA && p[1] <= ini + DIA && (p[8] === 't' || !todas.has(p[0]))) todas.set(p[0], p);
   const partidas = [...todas.values()];
@@ -238,6 +256,9 @@ async function principal() {
     if (ok) { L[m] = ls.map(d => [d.id, d.nome, d.wr.toFixed(1), d.n < 1000 ? d.n : (d.n / 1000).toFixed(1) + 'K'].join('|')).join('\n'); F[m] = { de: 'API', quem, ate: periodo(ps).slice(-10), periodo: periodo(ps), partidas: mil(s.jogos), peso: r.peso }; }
   }
   comparar(partidas);
+  const { lista, ...cf } = confrontos(partidas), CF = cf.jogos >= 5000 ? { periodo: periodo(partidas.filter(p => p[2] === 'ranked')), ...cf } : velho.CONFRONTOS || null;
+  diz(''); diz(`== Confrontos de estilos: ${cf.jogos} jogos, ${lista.length} pares com 50 partidas ou mais${cf.jogos >= 5000 ? '' : '. Poucos jogos: mantém os anteriores'}`);
+  lista.filter(x => x[2] >= 300).sort((x, y) => Math.abs(y[3] - 50) - Math.abs(x[3] - 50)).slice(0, 15).forEach(([a, b, n, p]) => diz(`${REGRAS[p >= 50 ? a : b][1]} ${Math.max(p, 100 - p).toFixed(1)}% contra ${REGRAS[p >= 50 ? b : a][1]}, ${n} partidas`));
   const dias = new Map(); for (const p of partidas) if (p[2] === 'crown') { const d = new Date(p[1]).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'short', day: '2-digit', month: '2-digit' }); dias.set(d, [(dias.get(d)?.[0] || 0) + 1, p[1]]); }
   diz(''); diz('== Jogos de duelo por dia'); [...dias].sort((a, b) => a[1][1] - b[1][1]).forEach(([d, [n]]) => diz(`${d}: ${n}`));
   diz(''); diz('== Tipos de partida encontrados (tipo | modo: quantidade, com rodadas, uso)');
@@ -266,6 +287,9 @@ const CROWN = \`${L.crown}\`;
 
 // Guerra de clãs (também 4 decks sem repetir carta)
 const GUERRA = \`${L.guerra}\`;
+
+// Estilos contra estilos em Ranked. pares: estilo a, estilo b, partidas, % de vitória de a
+const CONFRONTOS = ${J(CF)};
 `;
   const t = new Function(novo + ';return[RANKED,CROWN,GUERRA,RANKED_TOPO,RANKED_POP]')();
   if (t.some(x => x.split('\n').some(l => l && !/^([a-z0-9_-]+,){7}[a-z0-9_-]+\|[^|<>]+\|\d+(\.\d+)?\|[\d.]+[KM]?$/.test(l)))) throw Error('O arquivo novo saiu com um deck inválido. Nada foi alterado.');
