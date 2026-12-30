@@ -1,4 +1,4 @@
-// Rotina diária: lê partidas dos melhores jogadores na API oficial, calcula os decks fortes e grava dados.js.
+// Rotina diária: lê partidas de jogadores de Ranked de vários países na API oficial, calcula os decks fortes e grava dados.js.
 // Roda no GitHub (.github/workflows/atualizar-decks.yml). A chave vem do secret CHAVE_CLASH e nunca é escrita em arquivo.
 // LIGADA=sim grava dados.js. Qualquer outro valor só escreve rotina/relatorio.txt. O relatório não tem tags nem nomes de jogadores.
 import fs from 'node:fs';
@@ -9,11 +9,19 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = process.env.RAIZ || path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const API = process.env.API_CLASH || 'https://proxy.royaleapi.dev/v1';
-const JOGADORES = +(process.env.JOGADORES || 1000), RITMO = +(process.env.RITMO || 200), DIAS = 7, DIA = 864e5;
+const JOGADORES = +(process.env.JOGADORES || 4000), TOPO = +(process.env.TOPO || 1000), RITMO = +(process.env.RITMO || 150), DIA = 864e5;
 const LIGADA = process.env.LIGADA === 'sim';
-// Mínimos para um deck entrar na lista e para a lista nova substituir a anterior.
-const REGRA = { ranked: { partidas: 80, jogadores: 8, max: 60, lista: 30 }, crown: { partidas: 50, jogadores: 5, max: 40, lista: 20 }, guerra: { partidas: 40, jogadores: 5, max: 50, lista: 20 } };
-const PESO = 600; // quantas partidas "médias" cada deck recebe antes de comparar; segura decks com pouca amostra
+// Quantos dias de partidas guardar por modo. A Crown Series só acontece em fins de semana e falta no último da temporada.
+const DIAS = { ranked: 7, crown: 21, guerra: 14 };
+// partidas e jogadores: mínimo para um deck entrar. lista: mínimo de decks para substituir a lista anterior.
+// peso: quantas partidas "médias" cada deck recebe antes de comparar; segura decks com pouca amostra.
+const REGRA = {
+  ranked: { partidas: 80, jogadores: 8, max: 80, lista: 30, peso: 600 }, // público amplo
+  topo: { partidas: 80, jogadores: 8, max: 80, lista: 30, peso: 600 }, // 1.000 melhores do mundo
+  pop: { partidas: 40, jogadores: 8, max: 60, lista: 30, peso: 600, popular: true }, // mais jogados do público amplo
+  crown: { partidas: 25, jogadores: 4, max: 60, lista: 15, peso: 300 }, // duelo: mínimo leve, só o fim de semana mais recente
+  guerra: { partidas: 40, jogadores: 5, max: 50, lista: 20, peso: 600 },
+};
 
 const arq = f => path.join(RAIZ, f), rel = [], diz = t => { rel.push(t); console.log(t); };
 const senha = String(process.env.CHAVE_CLASH || '').replace(/[\s"'\u200b\ufeff]/g, '').replace(/^Bearer/i, '');
@@ -77,27 +85,36 @@ export function ler(b) {
   return out;
 }
 
-async function coletar() {
-  const vistos = new Set(), fila = [], por = t => { if (t && !vistos.has(t)) { vistos.add(t); fila.push(t); } };
+const sortear = a => { for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
+// Amostra: uma parte do topo mundial e o resto sorteado nos rankings de todos os países, que alcançam jogadores bem menos fortes.
+async function escolher() {
+  const itens = async rota => { const j = await api(rota); return (j?.items || []).map(p => p.tag).filter(Boolean); };
   const d = new Date(), mes = k => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - k, 1)).toISOString().slice(0, 7);
-  for (const rota of ['/locations/global/pathoflegend/players?limit=1000', `/locations/global/pathoflegend/${mes(0)}/rankings/players?limit=1000`, `/locations/global/pathoflegend/${mes(1)}/rankings/players?limit=1000`]) {
-    if (fila.length >= JOGADORES) break;
-    const j = await api(rota), n = fila.length; (j?.items || []).forEach(p => por(p.tag)); diz(`Ranking ${rota.split('?')[0]}: ${j ? fila.length - n + ' jogadores' : 'sem resposta'}`);
-  }
-  const doRanking = fila.length; if (!fila.length) por(tagDoSite());
-  // Se o ranking vier curto, completa com adversários de Ranked encontrados nas partidas.
-  const novas = new Map(); let lidos = 0, vazios = 0, i = 0, ativos = 0;
-  await Promise.all(Array.from({ length: 6 }, async () => {
+  let topo = [];
+  for (const r of ['/locations/global/pathoflegend/players', `/locations/global/pathoflegend/${mes(0)}/rankings/players`, `/locations/global/pathoflegend/${mes(1)}/rankings/players`]) if (!topo.length) { topo = await itens(r + '?limit=1000'); diz(`Topo mundial ${r}: ${topo.length} jogadores`); }
+  const paises = ((await api('/locations?limit=400'))?.items || []).filter(l => l.isCountry).map(l => l.id), geral = new Set(); let com = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => { for (let id; (id = paises.pop());) { const ts = await itens(`/locations/${id}/pathoflegend/players?limit=1000`); if (ts.length) com++; ts.forEach(t => geral.add(t)); } }));
+  const mundo = new Set(topo); topo.forEach(t => geral.delete(t));
+  diz(`Rankings de países: ${com} países, ${geral.size} jogadores fora do topo mundial`);
+  return { topo: sortear(topo).slice(0, TOPO), geral: sortear([...geral]), mundo };
+}
+async function coletar() {
+  const { topo, geral, mundo } = await escolher(), vistos = new Set(), fila = [], por = t => { if (t && !vistos.has(t)) { vistos.add(t); fila.push(t); } };
+  topo.forEach(por); geral.slice(0, JOGADORES - fila.length).forEach(por); if (!fila.length) por(tagDoSite());
+  // Se faltarem jogadores, completa com adversários de Ranked encontrados nas partidas.
+  const curto = fila.length < JOGADORES, novas = new Map(); let lidos = 0, vazios = 0, i = 0, ativos = 0;
+  await Promise.all(Array.from({ length: 8 }, async () => {
     for (;;) {
       if (lidos + ativos >= JOGADORES) return;
       const tag = fila[i]; if (!tag) { if (!ativos) return; await espera(50); continue; }
       i++; ativos++;
       const log = await api(`/players/${encodeURIComponent(tag)}/battlelog`).finally(() => ativos--);
       lidos++; if (!Array.isArray(log) || !log.length) { vazios++; continue; }
-      for (const b of log) { for (const r of ler(b)) novas.set(r[0], r); if (doRanking < JOGADORES && classe(b) === 'ranked') por(b.opponent?.[0]?.tag); }
+      const grupo = mundo.has(tag) ? 't' : 'g';
+      for (const b of log) { for (const r of ler(b)) if (grupo === 't' || !novas.has(r[0])) novas.set(r[0], [...r, grupo]); if (curto && classe(b) === 'ranked') por(b.opponent?.[0]?.tag); }
     }
   }));
-  diz(`Jogadores lidos: ${lidos} (${Math.min(doRanking, lidos)} do ranking, ${vazios} sem partidas visíveis)`);
+  diz(`Jogadores lidos: ${lidos} (${Math.min(topo.length, lidos)} do topo mundial, ${vazios} sem partidas visíveis)`);
   return novas;
 }
 
@@ -127,27 +144,58 @@ export function nomear(id, nomes, usados, elixir = {}) {
   for (const e of extras) for (const f of extras) if (e !== f) { const n = livre(`${raiz} com ${e} e ${f}`); if (n) return n; }
   return raiz;
 }
-export function somar(partidas, modo) {
+export function somar(partidas, R) {
   const ds = new Map(), n = { jogos: 0 };
-  for (const p of partidas) if (p[2] === modo) { n.jogos++; for (const [d, ganhou, j] of [[p[3], p[5], p[6]], [p[4], 1 - p[5], p[7]]]) {
+  for (const p of partidas) { n.jogos++; for (const [d, ganhou, j] of [[p[3], p[5], p[6]], [p[4], 1 - p[5], p[7]]]) {
     const cs = d.split(','), k = cs.map(base).sort().join(), v = cs.slice().sort().join();
     if (!ds.has(k)) ds.set(k, new Map()); const vs = ds.get(k); if (!vs.has(v)) vs.set(v, { v: 0, n: 0, j: new Set(), ordem: new Map() });
     const o = vs.get(v); o.n++; o.v += ganhou; o.j.add(j); o.ordem.set(d, (o.ordem.get(d) || 0) + 1);
   } }
-  const R = REGRA[modo], maior = m => [...m].sort((a, b) => b[1] - a[1])[0][0];
+  const maior = m => [...m].sort((a, b) => b[1] - a[1])[0][0];
   // De cada deck fica só a versão mais usada (mesmas 8 cartas, evoluções e heróis diferentes contam como versões).
   const bons = [...ds.values()].map(vs => [...vs.values()].sort((a, b) => b.n - a.n)[0]).filter(o => o.n >= R.partidas && o.j.size >= R.jogadores)
-    .map(o => ({ id: maior(o.ordem), n: o.n, j: o.j.size, wr: 100 * o.v / o.n, s: (o.v + PESO / 2) / (o.n + PESO) }));
-  const top = bons.slice().sort((a, b) => b.s - a.s).slice(0, Math.round(R.max * 0.75)), pop = bons.filter(o => !top.includes(o)).sort((a, b) => b.n - a.n).slice(0, R.max - top.length);
+    .map(o => ({ id: maior(o.ordem), n: o.n, j: o.j.size, wr: 100 * o.v / o.n, s: (o.v + R.peso / 2) / (o.n + R.peso) }));
+  if (R.popular) return { decks: bons.sort((a, b) => b.n - a.n).slice(0, R.max), distintos: ds.size, bons: bons.length, jogos: n.jogos };
+  // 60% das vagas para os decks de melhor resultado e o resto para os mais jogados, para um deck popular nunca sumir da lista.
+  const top = bons.slice().sort((a, b) => b.s - a.s).slice(0, Math.round(R.max * 0.6)), pop = bons.filter(o => !top.includes(o)).sort((a, b) => b.n - a.n).slice(0, R.max - top.length);
   return { decks: [...top, ...pop].sort((a, b) => b.s - a.s), distintos: ds.size, bons: bons.length, jogos: n.jogos };
+}
+
+// Relatório: quanto cada estilo é usado e vence no topo mundial e no público geral, contando todos os decks, sem amostra mínima.
+function comparar(partidas) {
+  const fam = { t: new Map(), g: new Map() }, dk = { t: new Map(), g: new Map() }, tot = { t: 0, g: 0 };
+  const soma = (m, k, w) => { const o = m.get(k) || [0, 0]; o[0]++; o[1] += w; m.set(k, o); };
+  for (const p of partidas) if (p[2] === 'ranked') for (const [d, w] of [[p[3], p[5]], [p[4], 1 - p[5]]]) {
+    const g = p[8] === 't' ? 't' : 'g', bs = d.split(',').map(base), r = REGRAS.find(([c]) => c.split(',').every(x => bs.includes(x)));
+    tot[g]++; soma(fam[g], r ? r[1] : 'Outros', w); soma(dk[g], bs.sort().join(), w);
+  }
+  const uso = (g, k) => 100 * (fam[g].get(k)?.[0] || 0) / (tot[g] || 1), wr = (g, k) => { const o = fam[g].get(k); return o ? (100 * o[1] / o[0]).toFixed(1) : '-'; };
+  diz(''); diz(`== Estilos de Ranked: topo mundial (${tot.t / 2} jogos) x público geral (${tot.g / 2} jogos)`);
+  [...new Set([...fam.t.keys(), ...fam.g.keys()])].sort((a, b) => uso('g', b) - uso('g', a)).forEach(k => diz(`${k}: uso ${uso('t', k).toFixed(1)}% x ${uso('g', k).toFixed(1)}%, vitória ${wr('t', k)}% x ${wr('g', k)}%`));
+  for (const [g, n] of [['t', 'topo mundial'], ['g', 'público geral']]) { diz(''); diz(`== Decks mais jogados: ${n}`); [...dk[g]].sort((a, b) => b[1][0] - a[1][0]).slice(0, 15).forEach(([k, o]) => diz(`${o[0]} partidas, ${(100 * o[1] / o[0]).toFixed(1)}%: ${k}`)); }
 }
 
 /* ---------- arquivos ---------- */
 const abrir = (f, vars) => new Function(fs.readFileSync(arq(f), 'utf8') + `;return{${vars.map(v => `${v}:typeof ${v}==="undefined"?undefined:${v}`).join()}}`)();
 const tagDoSite = () => { try { const t = String(abrir('config.js', ['TAG']).TAG || '').toUpperCase().replace(/[#\s]/g, ''); return /^[0289PYLQGRJCUV]{3,14}$/.test(t) ? '#' + t : ''; } catch { return ''; } };
 const mil = n => (n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' milhões' : n >= 1000 ? Math.round(n / 1000) + ' mil' : String(n));
-const HIST = 'historico/partidas.ndjson.gz';
-const lerHist = () => { try { return zlib.gunzipSync(fs.readFileSync(arq(HIST))).toString('utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)); } catch { return []; } };
+const HIST = 'historico/partidas-v2.ndjson.gz', HIST1 = 'historico/partidas.ndjson.gz';
+const lerGz = f => { try { return zlib.gunzipSync(fs.readFileSync(arq(f))).toString('utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)); } catch { return []; } };
+// As primeiras execuções só liam o topo mundial e não marcavam o grupo.
+const lerHist = () => [...lerGz(HIST1).map(p => [...p.slice(0, 8), 't']), ...lerGz(HIST)];
+// Semana de quarta a terça: cada fim de semana de duelo cai inteiro em uma só.
+const semana = t => Math.floor((t / DIA - 6) / 7);
+function periodo(ps) { const ts = ps.map(p => p[1]).sort((a, b) => a - b), q = x => dataBR(ts[Math.floor(x * (ts.length - 1))]); return `${q(0.02).slice(0, 5)} a ${q(0.98)}`; }
+// Escolhe as partidas de cada lista. A segunda opção só vale se a primeira não tiver decks suficientes.
+function opcoes(partidas) {
+  const de = m => partidas.filter(p => p[2] === m), rk = de('ranked'), geral = rk.filter(p => p[8] !== 't'), cr = de('crown');
+  const ss = [...new Set(cr.map(p => semana(p[1])))].sort((a, b) => b - a), ult = cr.filter(p => semana(p[1]) === ss[0]), dois = cr.filter(p => semana(p[1]) >= ss[1]);
+  const amplo = 'jogadores de Ranked de vários países', topo = 'jogadores entre os 1.000 melhores do mundo';
+  return {
+    ranked: [[geral, amplo], [rk, amplo + ' e do topo mundial']], topo: [[rk.filter(p => p[8] === 't'), topo]], pop: [[geral, amplo], [rk, amplo + ' e do topo mundial']],
+    crown: [[ult, amplo + ' e do topo mundial'], ...(ss.length > 1 ? [[dois, amplo + ' e do topo mundial']] : [])], guerra: [[de('guerra'), amplo + ' e do topo mundial']],
+  };
+}
 
 async function cartas(velho) {
   const todas = await api('/cards'), tag = tagDoSite(), p = tag ? await api(`/players/${encodeURIComponent(tag)}`) : null;
@@ -164,26 +212,32 @@ async function principal() {
   const ini = Date.now();
   diz(`Relatório da rotina de decks, ${new Date(ini).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })}`); diz(`Modo: ${LIGADA ? 'valendo' : 'teste (não altera o site)'}`); diz('');
   if (!senha) throw Error('Falta o secret CHAVE_CLASH em Settings > Secrets and variables > Actions.');
-  const velho = abrir('dados.js', ['ATUALIZADO', 'JOGADOR', 'NIVEIS', 'BATALHAS', 'FONTES', 'AVISOS', 'CARTAS', 'RANKED', 'CROWN', 'GUERRA']);
-  const novas = await coletar(), corte = ini - DIAS * DIA, todas = new Map();
-  for (const p of [...lerHist(), ...novas.values()]) if (p[1] >= corte && p[1] <= ini + DIA) todas.set(p[0], p);
+  const velho = abrir('dados.js', ['ATUALIZADO', 'JOGADOR', 'NIVEIS', 'BATALHAS', 'FONTES', 'AVISOS', 'CARTAS', 'RANKED', 'RANKED_TOPO', 'RANKED_POP', 'CROWN', 'GUERRA']);
+  const novas = await coletar(), todas = new Map();
+  for (const p of [...lerHist(), ...novas.values()]) if (p[1] >= ini - DIAS[p[2]] * DIA && p[1] <= ini + DIA && (p[8] === 't' || !todas.has(p[0]))) todas.set(p[0], p);
   const partidas = [...todas.values()];
-  fs.mkdirSync(arq('historico'), { recursive: true }); fs.writeFileSync(arq(HIST), zlib.gzipSync(partidas.map(p => JSON.stringify(p)).join('\n')));
-  diz(`Partidas: ${novas.size} lidas hoje, ${partidas.length} nos últimos ${DIAS} dias`); diz(`Pedidos à API: ${conta.pedidos}, avisos de limite: ${conta.limite}, falhas: ${conta.falhas}`);
+  fs.mkdirSync(arq('historico'), { recursive: true }); fs.writeFileSync(arq(HIST), zlib.gzipSync(partidas.map(p => JSON.stringify(p)).join('\n'))); fs.rmSync(arq(HIST1), { force: true });
+  diz(`Partidas: ${novas.size} lidas hoje, ${partidas.length} guardadas (Ranked ${DIAS.ranked} dias, duelo ${DIAS.crown}, guerra ${DIAS.guerra})`); diz(`Pedidos à API: ${conta.pedidos}, avisos de limite: ${conta.limite}, falhas: ${conta.falhas}`);
 
   const col = await cartas(velho), info = Object.fromEntries(col.texto.split(' ').map(l => { const x = l.split(','); return [x[0], +x[6]]; }));
   diz(`Cartas: ${col.total}, níveis ${col.doJogo ? 'lidos do jogo' : 'mantidos dos dados anteriores'}`);
-  const nomes = new Map(Object.entries(JSON.parse(fs.readFileSync(arq('rotina/nomes.json'), 'utf8')))), usados = new Set(), hoje = dataBR(ini);
+  const nomes = new Map(Object.entries(JSON.parse(fs.readFileSync(arq('rotina/nomes.json'), 'utf8')))), usados = new Set(), apelidos = new Map(), hoje = dataBR(ini);
   const F = velho.FONTES || { ranked: { de: 'DeckRoyale', ate: velho.ATUALIZADO, partidas: velho.BATALHAS.ranked, peso: 8000 }, crown: { de: 'DeckRoyale', ate: velho.ATUALIZADO, partidas: velho.BATALHAS.crown, peso: 4000 }, guerra: { de: 'DeckRoyale', ate: velho.ATUALIZADO, partidas: '', peso: 1500 } };
-  const L = { ranked: velho.RANKED, crown: velho.CROWN, guerra: velho.GUERRA };
-  for (const m of ['ranked', 'crown', 'guerra']) {
-    const s = somar(partidas, m), ok = s.decks.length >= REGRA[m].lista && s.decks.every(d => d.id.split(',').every(c => base(c) in info));
-    diz(''); diz(`== ${m}: ${s.jogos} jogos, ${s.distintos} decks diferentes, ${s.bons} com amostra mínima (${REGRA[m].partidas} partidas e ${REGRA[m].jogadores} jogadores). ${ok ? 'Lista nova pronta' : `Mantém a lista de ${F[m].ate}`}`);
+  const L = { ranked: velho.RANKED, topo: velho.RANKED_TOPO || '', pop: velho.RANKED_POP || '', crown: velho.CROWN, guerra: velho.GUERRA }, op = opcoes(partidas);
+  for (const m of ['ranked', 'topo', 'pop', 'crown', 'guerra']) {
+    const serve = s => s.decks.length >= REGRA[m].lista && s.decks.every(d => d.id.split(',').every(c => base(c) in info));
+    let [ps, quem] = op[m][0], s = somar(ps, REGRA[m]), ok = serve(s);
+    for (const [p2, q2] of op[m].slice(1)) if (!ok) { const s2 = somar(p2, REGRA[m]); if (serve(s2)) { ps = p2; quem = q2; s = s2; ok = true; } }
+    diz(''); diz(`== ${m}: ${s.jogos} jogos, ${s.distintos} decks diferentes, ${s.bons} com amostra mínima (${REGRA[m].partidas} partidas e ${REGRA[m].jogadores} jogadores). ${ok ? 'Lista nova pronta' : (L[m] ? `Mantém a lista de ${F[m]?.ate}` : 'Lista fica vazia')}. Partidas de ${ps.length ? periodo(ps) : '-'}`);
     usados.clear();
-    const ls = s.decks.map(d => ({ ...d, nome: nomear(d.id, nomes, usados, info) }));
+    // O mesmo deck leva o mesmo nome em todas as listas.
+    const ls = s.decks.map(d => { let nome = apelidos.get(d.id); if (!nome || usados.has(nome)) nome = nomear(d.id, nomes, usados, info); usados.add(nome); if (!apelidos.has(d.id)) apelidos.set(d.id, nome); return { ...d, nome }; });
     ls.slice(0, 25).forEach((d, i) => diz(`${String(i + 1).padStart(2)}. ${d.nome} | ${d.wr.toFixed(1)}% | ${d.n} partidas | ${d.j} jogadores | ${d.id}`));
-    if (ok) { L[m] = ls.map(d => [d.id, d.nome, d.wr.toFixed(1), d.n < 1000 ? d.n : (d.n / 1000).toFixed(1) + 'K'].join('|')).join('\n'); F[m] = { de: 'API', ate: hoje, partidas: mil(s.jogos), peso: PESO }; }
+    if (ok) { L[m] = ls.map(d => [d.id, d.nome, d.wr.toFixed(1), d.n < 1000 ? d.n : (d.n / 1000).toFixed(1) + 'K'].join('|')).join('\n'); F[m] = { de: 'API', quem, ate: periodo(ps).slice(-10), periodo: periodo(ps), partidas: mil(s.jogos), peso: REGRA[m].peso }; }
   }
+  comparar(partidas);
+  const dias = new Map(); for (const p of partidas) if (p[2] === 'crown') { const d = new Date(p[1]).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'short', day: '2-digit', month: '2-digit' }); dias.set(d, [(dias.get(d)?.[0] || 0) + 1, p[1]]); }
+  diz(''); diz('== Jogos de duelo por dia'); [...dias].sort((a, b) => a[1][1] - b[1][1]).forEach(([d, [n]]) => diz(`${d}: ${n}`));
   diz(''); diz('== Tipos de partida encontrados (tipo | modo: quantidade, com rodadas, uso)');
   [...modos].sort((a, b) => b[1].n - a[1].n).slice(0, 40).forEach(([k, v]) => diz(`${k}: ${v.n}, ${v.rodadas}, ${v.classe}`));
   diz(''); diz('== Formato dos tipos mais comuns'); [...modos].sort((a, b) => b[1].rodadas - a[1].rodadas || b[1].n - a[1].n).slice(0, 12).forEach(([k]) => diz(`${k} -> ${exemplos.get(k)}`));
@@ -199,16 +253,20 @@ const FONTES = ${J(F)};
 const AVISOS = ${J(av)};
 const CARTAS = \`${col.texto}\`;
 
-// Decks: cartas|nome|vitória %|partidas, últimos ${DIAS} dias
+// Decks: cartas|nome|vitória %|partidas
 const RANKED = \`${L.ranked}\`;
+
+const RANKED_TOPO = \`${L.topo}\`;
+
+const RANKED_POP = \`${L.pop}\`;
 
 const CROWN = \`${L.crown}\`;
 
 // Guerra de clãs (também 4 decks sem repetir carta)
 const GUERRA = \`${L.guerra}\`;
 `;
-  const t = new Function(novo + ';return[RANKED,CROWN,GUERRA,CARTAS]')();
-  if (t.slice(0, 3).some(x => x.split('\n').some(l => !/^([a-z0-9_-]+,){7}[a-z0-9_-]+\|[^|<>]+\|\d+(\.\d+)?\|[\d.]+[KM]?$/.test(l)))) throw Error('O arquivo novo saiu com um deck inválido. Nada foi alterado.');
+  const t = new Function(novo + ';return[RANKED,CROWN,GUERRA,RANKED_TOPO,RANKED_POP]')();
+  if (t.some(x => x.split('\n').some(l => l && !/^([a-z0-9_-]+,){7}[a-z0-9_-]+\|[^|<>]+\|\d+(\.\d+)?\|[\d.]+[KM]?$/.test(l)))) throw Error('O arquivo novo saiu com um deck inválido. Nada foi alterado.');
   diz(''); if (LIGADA) { fs.writeFileSync(arq('dados.js'), novo); diz('dados.js atualizado.'); } else diz('Teste concluído. O site não foi alterado.');
   diz(`Tempo: ${Math.round((Date.now() - ini) / 1000)} s`);
 }
